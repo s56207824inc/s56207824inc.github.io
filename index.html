@@ -4,1258 +4,1763 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WANG YU CYUAN, iOS engineer</title>
-<meta name="description" content="Features I built in YouCam Makeup.">
+<meta name="description" content="Features I built in YouCam Makeup, step by step.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://s56207824inc.github.io/">
 <meta property="og:title" content="WANG YU CYUAN, iOS engineer">
-<meta property="og:description" content="Features I built in YouCam Makeup.">
-<!-- 1200x630 preview image for LinkedIn / email link cards. Add the file, then uncomment.
-<meta property="og:image" content="https://s56207824inc.github.io/assets/og.png">
--->
+<meta property="og:description" content="Features I built in YouCam Makeup, step by step.">
+<meta property="og:image" content="https://s56207824inc.github.io/assets/shots/ai-hairstyle/duo-01-style-picker.webp">
 <meta name="twitter:card" content="summary_large_image">
-<!-- The first phone shows this poster while its video loads. -->
-<link rel="preload" as="image" href="assets/videos/feature-1.webp">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0e10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e06a32'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400..500&display=swap">
+<link rel="preload" as="image" href="assets/shots/home/app-store-banner.webp">
+<link rel="preload" as="image" href="assets/shots/home/duo-02-home-en-history-toast.webp">
 <style>
   :root {
-    --base: #F7F4F5;
-    --ink: #241B21;
-    --mauve: #6E6168;
-    --bezel: #17121A;
-    --tint: 16%;
-    --shade: #A3164F; /* Set to the current feature's shade by the script. */
-    --page: color-mix(in oklab, var(--shade) var(--tint), var(--base));
-    --fx: color-mix(in oklab, var(--shade) 75%, var(--ink)); /* Pointer ring and ripples */
-    --edge: max(clamp(20px, 6vw, 96px), calc((100vw - 1280px) / 2));
-    --line: color-mix(in oklab, var(--ink) 14%, transparent);
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --base: #161114;
-      --ink: #F3EDF0;
-      --mauve: #B3A5AD;
-      --bezel: #000000;
-      --tint: 30%;
-    }
+    --bg: #0e0e10;
+    --surface-1: #161619;
+    --surface-2: #1f1f24;
+    --surface-glass: rgb(14 14 16 / .82);
+    --border: rgb(255 255 255 / .08);
+    --border-strong: rgb(255 255 255 / .16);
+    --ink: #f4f4f1;
+    --soft: #c4c4bf;
+    --mute: #8c8c87;
+    --accent: #e06a32;
+    --accent-hover: #ea7842;
+    --accent-soft: rgb(224 106 50 / .14);
+    --r-xs: 6px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-pill: 999px;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --max: 1240px;
+    --edge: clamp(24px, 5vw, 48px);
+    --inset: max(var(--edge), calc((100vw - var(--max)) / 2 + var(--edge)));
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --h: min(62vh, 600px);     /* Height of one screenshot in a step strip */
+    color-scheme: dark;
   }
 
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
+    position: relative; z-index: 0;
     margin: 0;
-    overflow: hidden;
-    background: var(--base);
+    overflow-x: clip;
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang TC", sans-serif;
-    font-variant-numeric: tabular-nums;
-    font-size: 17px;
-    line-height: 1.5;
+    font: 400 16px/1.55 var(--sans);
     -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(1080px 640px at 50% 0, rgb(244 134 68 / .11), rgb(224 106 50 / .045) 45%, transparent 72%),
+      var(--bg);
   }
-  a { color: inherit; text-decoration: underline 1.5px var(--shade); text-underline-offset: 4px; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Three-tone luminous copper-vermilion studio atmosphere that drifts subtly on scroll */
+  .ambient {
+    position: fixed; inset: -14%; z-index: -2; pointer-events: none;
+    will-change: transform;
+    background:
+      radial-gradient(50% 44% at 18% 12%, rgb(248 152 84 / .14) 0%, rgb(224 106 50 / .11) 28%, rgb(142 42 28 / .055) 54%, transparent 74%),
+      radial-gradient(50% 46% at 88% 88%, rgb(248 152 84 / .13) 0%, rgb(224 106 50 / .13) 30%, rgb(176 62 32 / .065) 54%, transparent 76%),
+      radial-gradient(58% 36% at 54% 46%, rgb(255 186 128 / .034) 0%, transparent 68%);
+  }
+  /* Soft cinema vignette framing the illuminated center */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 88% 78% at 50% 46%, transparent 56%, rgb(6 6 8 / .36) 100%);
+  }
+  /* Paper grain */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    opacity: .035; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .01em; }
+  .mono, .rail-count, .index, .jump-list, .runhead, .pager .count { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--edge); }
 
-  /* Top bar and pager stay put. Only the slides change. */
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
-    display: flex; align-items: center; justify-content: flex-start; gap: 6px;
-    padding: 28px var(--edge);
-    pointer-events: none;
-  }
-  .topbar h1 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-  .topbar .name { display: flex; align-items: center; gap: 6px; }
-  .topbar p { margin: 4px 0 0; color: var(--mauve); font-size: 15px; }
-  .topbar .li { pointer-events: auto; display: inline-flex; padding: 4px; color: var(--mauve); transition: color .2s ease; }
-  .topbar .li:hover { color: var(--ink); }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* Slides */
-  .stage {
-    position: fixed; inset: 0;
-    background: var(--page);
-    touch-action: pan-y pinch-zoom;
-    user-select: none; -webkit-user-select: none;
+  .jump-toggle, .lb-btn, .pager button, .duo-seg {
+    border: 1px solid var(--border); border-radius: var(--r-sm);
+    background: var(--surface-1); color: var(--ink);
+    transition: background-color .2s, border-color .2s, color .2s, transform .18s var(--ease);
   }
-  .stage.is-dragging, .stage.is-dragging .sticker { cursor: grabbing; }
-  .slide {
-    position: absolute; inset: 0;
-    display: grid;
-    padding: 112px var(--edge) 120px;
-    visibility: hidden;
+  .jump-toggle:hover, .jump.is-open .jump-toggle, .lb-btn:hover:enabled,
+  .pager button:hover:enabled, .duo-seg:hover {
+    background-color: var(--surface-2); border-color: var(--border-strong);
   }
-  .slide.is-active, .slide.is-top, .slide.is-under { visibility: visible; }
-  .slide.is-top { z-index: 2; }
-  .slide.is-under { z-index: 1; }
-  .slide-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 620px) auto;
-    justify-content: center; /* Keep the copy and the phone together as one group. */
-    align-items: center;
-    column-gap: clamp(48px, 6vw, 96px);
-    min-height: 0;
+  .jump-toggle:hover, .jump.is-open .jump-toggle, .lb-btn:hover:enabled, .pager button:hover:enabled { color: var(--accent); }
+  .btn:active, .jump-toggle:active, .lb-btn:active:enabled, .pager button:active:enabled {
+    transform: scale(.97); transition-duration: 80ms;
   }
-  .copy { max-width: 620px; min-width: 0; }
-  .copy h2 {
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-radius: var(--r-sm);
+    background: var(--accent); color: var(--bg);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 8px 24px rgb(224 106 50 / .24);
+    font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap;
+    transition: background-color .2s, transform .18s var(--ease);
+  }
+  .btn:hover { background-color: var(--accent-hover); }
+  .btn .ic { transition: transform .3s var(--ease); }
+  .btn:hover .ic { transform: translate(2px, -2px); }
+
+  /* ——— Masthead ——— */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; }
+  .masthead {
+    font: 500 21px/1 var(--serif); font-optical-sizing: auto;
+    letter-spacing: -.02em; color: var(--ink);
+    transition: opacity .2s;
+  }
+  .masthead:hover { opacity: .82; }
+  .nav { display: flex; align-items: center; gap: 20px; font-size: 13.5px; color: var(--mute); }
+  .nav a { white-space: nowrap; transition: color .2s; }
+  .nav a:hover { color: var(--ink); }
+  .nav .mono { margin-right: 6px; }
+  .nav .duo, .nav .side { color: var(--ink); font-weight: 500; }
+  .nav .nav-side { padding-left: 20px; border-left: 1px solid var(--border-strong); }
+  .bar-actions { display: flex; align-items: center; gap: 12px; }
+  .jump { position: relative; display: flex; }
+  .jump-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 40px; padding: 8px 12px;
+    font: 500 13px/1 var(--sans); cursor: pointer; user-select: none;
+  }
+  .jump-toggle .ic { width: 14px; height: 14px; transition: transform .28s var(--ease); }
+  .jump.is-open .jump-toggle .ic { transform: rotate(180deg); }
+  .jump-list {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 40;
+    min-width: 224px; padding: 8px;
+    max-height: calc(100dvh - 96px); overflow-y: auto;
+    background: rgb(22 22 25 / .94);
+    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border-strong); border-radius: var(--r-md);
+    box-shadow: 0 24px 56px rgb(0 0 0 / .68);
+    transform-origin: top right;
+    opacity: 0; transform: translateY(-8px) scale(.97);
+    visibility: hidden; pointer-events: none;
+    transition: opacity .22s var(--ease), transform .26s var(--ease), visibility 0s linear .26s;
+  }
+  .jump-list::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+  }
+  .jump.is-open .jump-list {
+    opacity: 1; transform: none;
+    visibility: visible; pointer-events: auto;
+    transition: opacity .22s var(--ease), transform .26s var(--ease), visibility 0s;
+  }
+  .jump-list a {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 40px; padding: 8px 12px; border-radius: var(--r-xs);
+    font-size: 13px; color: var(--soft); white-space: nowrap;
+    opacity: 0; transform: translateY(-4px);
+    transition: background .15s, color .15s, opacity .22s var(--ease), transform .24s var(--ease);
+  }
+  .jump.is-open .jump-list a { opacity: 1; transform: none; }
+  .jump.is-open .jump-list a:nth-child(2) { transition-delay: 20ms; }
+  .jump.is-open .jump-list a:nth-child(3) { transition-delay: 40ms; }
+  .jump.is-open .jump-list a:nth-child(4) { transition-delay: 60ms; }
+  .jump.is-open .jump-list a:nth-child(5) { transition-delay: 80ms; }
+  .jump.is-open .jump-list a:nth-child(6) { transition-delay: 100ms; }
+  .jump.is-open .jump-list a:nth-child(7) { transition-delay: 120ms; }
+  .jump.is-open .jump-list a:nth-child(8) { transition-delay: 140ms; }
+  .jump-list .jump-div { height: 1px; margin: 6px 4px; background: var(--border); border: 0; }
+  .jump-list a:hover { background: var(--surface-2); color: var(--ink); }
+  .jump-list a[aria-current="location"] { color: var(--ink); background: var(--accent-soft); }
+  .jump-list a[aria-current="location"] .mono { color: var(--accent-hover); }
+  .jump-list a[aria-current="location"]::after {
+    content: ""; width: 6px; height: 6px; border-radius: var(--r-pill);
+    background: var(--accent); margin-left: auto;
+  }
+  .jump-list .mono { color: var(--mute); }
+  .bar .jump { display: none; }
+  .about {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end;
+    margin-top: 64px;
+  }
+  .about-head { grid-column: 1 / span 5; }
+  .about-title {
     margin: 0;
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
-    font-size: clamp(32px, 3vw, 44px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    /* A mask for the title's slide-up reveal. The padding keeps brackets and descenders whole. */
-    overflow: hidden;
-    padding: .08em 0 .14em;
-    margin: -.08em 0 -.14em;
+    font: 500 clamp(32px, 3.6vw, 48px)/1.05 var(--serif);
+    letter-spacing: -.025em;
   }
-  .copy h2 .line { display: block; }
-  .copy .summary { margin: 16px 0 0; color: var(--mauve); font-size: 21px; line-height: 1.55; }
-  .copy .notes { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 40px 0 0; border-top: 1px solid var(--line); }
-  .copy .notes > div { display: contents; }
-  .notes-btn {
-    display: none; place-items: center;
-    position: absolute; top: 0; right: 0;
-    width: 40px; height: 40px; padding: 0;
-    border: 1px solid var(--line); border-radius: 50%;
-    background: none; color: var(--ink); cursor: pointer;
+  .about-role { margin: 12px 0 0; color: var(--mute); }
+  .about-copy {
+    grid-column: 6 / span 7; margin: 0;
+    color: var(--soft); font-size: 17px; line-height: 1.6; max-width: 46ch;
   }
-  .notes-btn .i-phone, .notes-btn[aria-pressed="true"] .i-notes { display: none; }
-  .notes-btn[aria-pressed="true"] .i-phone { display: block; }
-  .copy .notes dt, .copy .notes dd { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .copy .notes dt { padding-right: 40px; color: var(--mauve); font-size: 16px; font-weight: 500; white-space: nowrap; }
-  .copy .notes dd { font-size: 19px; line-height: 1.55; }
-  /* Headline per point: the bold line says what it does, the line below says how */
-  .copy .notes.points { grid-template-columns: minmax(0, 1fr); }
-  .copy .notes.points dt { padding: 20px 0 8px; border: 0; color: var(--ink); font-size: 23px; font-weight: 600; white-space: normal; }
-  .copy .notes.points dd { padding: 0 0 20px; color: var(--mauve); font-size: 17px; }
-  /* What it gives the user in plain words, then the technique under it */
-  .copy .tech { margin: 4px 0 0; padding: 0; list-style: none; }
-  .copy .tech li + li { margin-top: 12px; }
-  .copy .tech b { display: block; color: var(--ink); font-weight: 500; }
-  @media (max-height: 820px) and (min-width: 901px) {
-    .copy .notes { margin-top: 28px; }
-    .copy .notes dt, .copy .notes dd { padding-top: 11px; padding-bottom: 11px; }
-    .copy .notes dd { font-size: 17px; }
-    .copy .notes.points dt { padding: 12px 0 6px; font-size: 20px; }
-    .copy .notes.points dd { padding: 0 0 12px; font-size: 15px; }
+  .rule { position: relative; height: 1px; margin-top: 28px; background: var(--border-strong); transform-origin: 0 50%; }
+  .rule::before { content: ""; position: absolute; left: 0; top: -.5px; width: 40px; height: 2px; background: var(--accent); }
+
+  /* Mask: a line of type rises into place */
+  .mask { overflow: hidden; padding: .06em 0 .12em; margin: -.06em 0 -.12em; }
+  .mask > span { display: block; }
+
+  /* ——— Lead ——— */
+  .lead {
+    padding-top: 40px; padding-bottom: 120px;
+  }
+  .lead-banner { max-width: 860px; margin: 0 auto 32px; }
+  .lead-banner .shot { aspect-ratio: 1565 / 406; width: 100%; border-radius: var(--r-md); }
+  .lead-photo { position: relative; max-width: 860px; margin: 0 auto; }
+  .lead-photo .shot { aspect-ratio: 1600 / 1126; width: 100%; }
+  .lead-photo .inset {
+    position: absolute; right: -36px; bottom: -56px;
+    width: 22%; aspect-ratio: 720 / 1559;
+    box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px var(--border), 0 28px 64px rgb(0 0 0 / .68);
+  }
+  .lead-photo figcaption { margin-top: 20px; max-width: 68%; color: var(--mute); }
+
+  /* ——— Screenshots: full color at all times, crisp zoom & compare affordances ——— */
+  .shot {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--surface-1); border-radius: var(--r-sm);
+    box-shadow: 0 14px 36px rgb(0 0 0 / .42); cursor: zoom-in;
+  }
+  .shot::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10);
+    transition: box-shadow .4s var(--ease);
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .lead-banner .shot img, .lead-photo .shot img, .frame.wide .shot img { position: absolute; inset: 0; }
+  .zoom-badge, .compare-btn {
+    background: var(--surface-glass); color: var(--ink);
+    border: 1px solid var(--border-strong); border-radius: var(--r-pill);
+    transition: background-color .2s, border-color .2s, color .2s, transform .18s var(--ease);
+  }
+  .shot:hover .zoom-badge, .compare-btn:hover {
+    background-color: var(--surface-2); border-color: rgb(255 255 255 / .24);
+  }
+  .shot .zoom-badge {
+    position: absolute; right: 12px; top: 12px; z-index: 3;
+    display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: var(--r-sm);
+    opacity: 0; transform: scale(.92); pointer-events: none;
+    transition: opacity .2s var(--ease), transform .2s var(--ease);
+  }
+  .shot .zoom-badge .ic { width: 16px; height: 16px; }
+  .shot:hover .zoom-badge, .shot:focus-visible .zoom-badge { opacity: 1; transform: none; }
+  @media (hover: none) {
+    .shot .zoom-badge { opacity: .82; transform: none; }
   }
 
-  /* Each phone is a sticker: a white die-cut edge, a soft shadow, and a flap that shows
-     the paper back when the sticker is peeled. The script sets the peel. */
-  .sticker {
-    --r: 52px;
-    position: relative;
-    justify-self: end;
-    touch-action: none;
-    cursor: grab;
+  /* Object Removal press-and-hold compare overlay */
+  .shot-compare .compare-before {
+    position: absolute; inset: 0; z-index: 1;
+    opacity: 0; pointer-events: none;
+    clip-path: inset(12% 0 22% 0);
+    transition: opacity .14s ease;
   }
-  .phone {
-    position: relative;
-    height: min(74vh, 720px, calc(100svh - 240px));
-    aspect-ratio: 9 / 19.5;
-    border: 10px solid var(--bezel);
-    border-radius: var(--r);
-    background: color-mix(in oklab, var(--shade) 8%, var(--base));
-    background-size: cover; /* The script sets the poster here, so the phone is never blank while the video loads. */
-    background-position: center;
-    box-shadow: 0 0 0 6px #fff, 0 12px 28px -8px rgb(0 0 0 / .28);
-    overflow: hidden;
-  }
-  .flap-shadow {
-    position: absolute; inset: 0; z-index: 4;
-    pointer-events: none;
-    filter: drop-shadow(0 10px 12px rgb(0 0 0 / .22));
-  }
-  .flap {
-    position: absolute; top: -6px; left: -6px;
-    width: calc(100% + 12px); height: calc(100% + 12px);
-    border-radius: calc(var(--r) + 6px);
-    transform-origin: 0 0;
-    visibility: hidden;
-  }
-  .phone::after {
-    content: "";
-    position: absolute; top: 10px; left: 50%; z-index: 2;
-    width: 30%; height: 3.4%;
-    border-radius: 999px;
-    background: #000;
+  .shot-compare.is-comparing .compare-before { opacity: 1; }
+  .compare-btn {
+    position: absolute; left: 50%; bottom: 16px; z-index: 4;
     transform: translateX(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 8px 12px;
+    font: 500 12px/1 var(--mono); letter-spacing: .02em; white-space: nowrap;
+    cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none;
   }
-  .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .empty {
-    position: absolute; inset: 0; margin: 0;
-    display: grid; place-items: center;
-    padding: 28px;
-    color: var(--mauve);
-    font-size: 14px;
-    text-align: center;
-    overflow-wrap: anywhere;
+  .shot-compare.is-comparing .compare-btn,
+  .compare-btn:active {
+    background: var(--accent); color: var(--bg); border-color: var(--accent);
+    transform: translateX(-50%) scale(.96);
   }
 
-  /* Pager */
-  .pager {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-    /* Hint on the left, page dots in the centre, pause on the right. */
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
-    padding: 28px var(--edge);
+  /* iPhone Duo interactive device switcher (lives inside the showcase row!) */
+  .duo-bar {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    margin: 0 0 24px;
   }
-  .swatches { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 2px; }
-  .swatch {
-    height: 32px;
-    display: grid; place-items: center;
-    padding: 0 7px; border: 0; border-radius: 999px;
-    background: none;
+  .duo-seg {
+    position: relative; display: inline-flex; flex: none; padding: 4px;
+  }
+  .duo-seg .seg-pill {
+    position: absolute; top: 4px; bottom: 4px; left: 0; z-index: 0;
+    background: var(--accent); border-radius: var(--r-xs); pointer-events: none;
+    transition: transform .36s var(--ease), width .36s var(--ease);
+  }
+  .duo-tab {
+    position: relative; z-index: 1;
+    padding: 8px 12px; border: 0; border-radius: var(--r-xs); background: none; color: var(--soft);
+    font: 500 13px/16px var(--sans); cursor: pointer; white-space: nowrap;
+    transition: color .24s var(--ease);
+  }
+  .duo-tab:hover { color: var(--ink); }
+  .duo-tab[aria-pressed="true"] { color: var(--bg); }
+  .duo-note { margin: 0; color: var(--mute); font-size: 11px; line-height: 16px; white-space: nowrap; }
+  @media (max-width: 959px) {
+    #iphone-duo .rail { display: block; padding: 0 var(--edge) 12px; }
+    #iphone-duo .rail > :not(.duo-bar) { display: none; }
+    .duo-bar { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0; }
+  }
+  @media (min-width: 960px) {
+    #iphone-duo .pin { min-height: 100vh; padding-top: 56px; padding-bottom: 0; }
+  }
+  .frame.wide figure {
+    --duo-w: min(calc(var(--h) * 1600 / 1126), calc(100vw - 2 * var(--edge)));
+    --duo-h: min(var(--h), calc((100vw - 2 * var(--edge)) * 1126 / 1600));
+    --phone-w: calc(var(--h) * 720 / 1559);
+    --phone-h: var(--h);
+    width: var(--duo-w);
+    transition: width .48s var(--ease), transform .55s var(--ease);
+  }
+  .frame.wide.is-phone figure { width: var(--phone-w); }
+  .frame.wide .shot {
+    width: 100%; height: var(--duo-h);
+    transition: height .48s var(--ease), box-shadow .55s var(--ease);
+  }
+  .frame.wide.is-phone .shot { height: var(--phone-h); }
+  .frame.wide .shot .img-duo { z-index: 0; object-position: left center; }
+  .frame.wide .shot .img-phone {
+    z-index: 1; object-position: center top;
+    opacity: 0; transform: scale(1.03);
+    transition: opacity .36s var(--ease), transform .48s var(--ease);
+  }
+  .frame.wide.is-phone .shot .img-phone { opacity: 1; transform: scale(1); }
+  .frame.web figure {
+    --web-w: min(calc(var(--h) * 1440 / 900), calc(100vw - 2 * var(--edge)));
+    --web-h: min(var(--h), calc((100vw - 2 * var(--edge)) * 900 / 1440));
+    width: var(--web-w);
+  }
+  .frame.web .shot { width: 100%; height: var(--web-h); }
+  #side-project .arrow, #side-project .break { height: min(var(--h), calc((100vw - 2 * var(--edge)) * 900 / 1440)); }
+
+  /* ——— Feature ——— */
+  .feature { position: relative; scroll-margin-top: 56px; }
+  .head {
+    position: relative;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    padding-top: 128px; padding-bottom: 16px;
+  }
+  .feature .head::before {
+    content: ""; position: absolute; left: var(--edge); right: var(--edge); top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .08) 16%, rgb(224 106 50 / .36) 50%, rgb(255 255 255 / .08) 84%, transparent);
+  }
+  .numeral-wrap { grid-column: 1 / span 4; align-self: end; will-change: transform; }
+  .numeral {
+    display: inline-block;
+    font: 400 clamp(112px, 13vw, 184px)/1.04 var(--serif);
+    letter-spacing: -.04em;
+    user-select: none;
+    background: linear-gradient(180deg, rgb(248 238 228 / .34) 0%, rgb(224 106 50 / .20) 54%, rgb(244 244 241 / .05) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding: .12em .08em;
+    margin-left: -.08em;
+  }
+  .title { grid-column: 5 / span 8; align-self: end; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 16px; color: var(--accent-hover);
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .kicker::before {
+    content: ""; width: 6px; height: 6px; border-radius: var(--r-pill);
+    background: var(--accent); flex: none;
+  }
+  .title h2 { margin: 0; font: 500 clamp(36px, 4.2vw, 58px)/1.04 var(--serif); letter-spacing: -.02em; }
+  .deck { margin: 20px 0 0; max-width: 34em; color: var(--soft); font-size: 19px; line-height: 1.5; }
+  .built {
+    grid-column: 5 / span 8;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px;
+    margin: 56px 0 0;
+  }
+  .built > div { position: relative; padding-top: 16px; }
+  .built > div::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, rgb(224 106 50 / .30), rgb(255 255 255 / .08) 38%, rgb(255 255 255 / .03));
+  }
+  .built dt { margin-bottom: 8px; font-size: 15px; font-weight: 500; }
+  .built dd { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
+  .stack { grid-column: 5 / span 8; display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
+  .stack-chip {
+    padding: 4px 10px; border-radius: var(--r-xs);
+    background: linear-gradient(180deg, rgb(255 244 234 / .045), rgb(255 255 255 / .018));
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgb(255 224 196 / .07);
+    color: var(--soft); font-size: 11px; line-height: 1.3; white-space: nowrap;
+  }
+
+  /* Step strip: 100% native scroll; on wide screens, GPU-composited spring-damped sticky glide. */
+  .pin { --strip-end: 64px; --strip-start: 36px; position: relative; }
+  .rail { display: none; }
+  .viewport {
+    position: relative;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  @media (pointer: coarse) {
+    .viewport { scroll-snap-type: x proximity; }
+  }
+  .viewport::-webkit-scrollbar { display: none; }
+  .strip { display: flex; align-items: flex-start; width: max-content; padding: 16px var(--inset) 8px; }
+  .frame {
+    flex: none; scroll-snap-align: start; scroll-margin-left: var(--inset);
+    opacity: .84; transition: opacity .4s var(--ease);
+  }
+  .frame.is-on, .frame:hover, .frame:focus-within { opacity: 1; }
+  .frame figure {
+    margin: 0; width: calc(var(--h) * 720 / 1559);
+    transform: scale(.985);
+    transition: transform .55s var(--ease);
+  }
+  .frame + .frame { margin-left: 56px; }
+  .frame .shot {
+    height: var(--h);
+    transition: box-shadow .55s var(--ease);
+  }
+  .frame.is-on figure { transform: translate3d(0, -8px, 0) scale(1); }
+  .frame.is-on .shot { box-shadow: 0 28px 64px rgb(0 0 0 / .58); }
+  .frame.is-on .shot::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); }
+  .frame figcaption { display: flex; gap: 12px; margin-top: 20px; color: var(--soft); font-size: 14px; line-height: 20px; transition: color .35s var(--ease); }
+  .frame figcaption .n { font: 500 12px/20px var(--mono); font-variant-numeric: tabular-nums; transition: color .35s var(--ease); }
+  .frame.is-on figcaption { color: var(--ink); }
+  .frame.is-on figcaption .n { color: var(--accent); }
+
+  .arrow {
+    position: relative; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    width: 72px; height: var(--h);
+  }
+  .arrow::before, .arrow::after {
+    content: ""; flex: 1; height: 1px;
+    background: var(--border);
+    transition: background-color .4s var(--ease);
+  }
+  .arrow::before { margin-left: 8px; }
+  .arrow::after { margin-right: 8px; }
+  .arrow svg {
+    width: 28px; height: 28px; padding: 6px;
+    border-radius: var(--r-pill);
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    color: var(--mute);
+    transition: color .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .arrow.is-drawn::before, .arrow.is-drawn::after { background: var(--border-strong); }
+  .arrow.is-drawn svg { color: var(--soft); border-color: var(--border-strong); }
+  .arrow.is-hot::before, .arrow.is-hot::after { background: rgb(224 106 50 / .35); }
+  .arrow.is-hot svg {
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+    border-color: rgb(224 106 50 / .45);
+    transform: translateX(2px);
+  }
+
+  .break { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 88px; height: var(--h); color: var(--mute); }
+  .break::before, .break::after { content: ""; width: 1px; height: 48px; background: var(--border-strong); }
+  .break span { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .strip > .break:first-child { width: 56px; align-items: flex-start; }
+
+  .pager { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+  .pager button {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
     cursor: pointer;
   }
-  .swatch::before {
-    content: "";
-    width: 10px; height: 10px;
-    border-radius: 999px;
-    background: var(--s);
-    transition: width .35s cubic-bezier(.3, .7, .2, 1);
-  }
-  .swatch[aria-current="true"]::before { width: 32px; }
-  .hint { grid-column: 1; grid-row: 1; margin: 0; color: var(--mauve); font-size: 15px; transition: opacity .4s ease; }
-  .hint.is-gone { opacity: 0; }
+  .pager button:disabled, .lb-btn:disabled { opacity: .35; cursor: default; }
+  .pager .ic { width: 20px; height: 20px; }
+  .pager .count { margin-left: 12px; color: var(--mute); }
+  .no-js-hide { display: none; }
+  .js .pager.no-js-hide { display: flex; }
 
-  /* Pause / play sits inside the phone screen. */
-  .pause {
-    position: absolute; left: 14px; bottom: 16px; z-index: 3;
-    width: 40px; height: 40px;
-    display: grid; place-items: center;
-    padding: 0; border: 0; border-radius: 50%;
-    background: rgb(0 0 0 / .38);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    cursor: pointer;
-  }
-  .pause:hover { background: rgb(0 0 0 / .55); }
-  .pause .icon-play, .pause.is-paused .icon-pause { display: none; }
-  .pause.is-paused .icon-play { display: block; }
-
-  /* Pointer effects: a ring that follows the mouse, ripples as it moves, a splash on click. */
-  .fx { position: fixed; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
-  .ripple { position: absolute; border: 1.5px solid var(--fx); border-radius: 50%; pointer-events: none; }
-  .cursor {
-    position: fixed; top: 0; left: 0; z-index: 7;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s ease;
-  }
-  .cursor.is-on { opacity: 1; }
-  .cursor span {
-    display: block;
-    width: 36px; height: 36px; margin: -18px 0 0 -18px;
-    border: 1.5px solid var(--fx);
-    border-radius: 50%;
-    transition: transform .25s ease, background-color .25s ease;
-  }
-  .cursor.is-over span { transform: scale(1.7); background: color-mix(in oklab, var(--fx) 12%, transparent); }
-  .cursor.is-down span { transform: scale(.7); }
-
-  @media (max-width: 900px) {
-    :root { --edge: 20px; }
-    .topbar { padding: 18px var(--edge); }
-    .slide { padding: 96px var(--edge) 76px; }
-    .slide-inner {
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-      row-gap: 20px;
+  /* Wide screens: side rail + 120fps GPU spring-damped sticky glide (zero wheel hijacking!) */
+  @media (min-width: 960px) {
+    .pin {
+      display: grid; grid-template-columns: 248px minmax(0, 1fr); column-gap: 48px; align-items: center;
+      padding: 24px 0 48px var(--inset);
     }
-    /* On a phone the recording is a plain video: no phone, no sticker. Pages slide with the finger. */
-    .sticker { --r: 10px; order: -1; justify-self: center; cursor: auto; touch-action: pan-y; }
-    .phone::after, .flap-shadow { display: none; }
-    .phone { height: min(calc(100svh - 340px), 560px); border-width: 8px; }
-    /* The recording leads on a phone. The notes open in its place from the button by the title. */
-    /* Wider than the recording (9:16 instead of 9:19.5): the video fills it and loses a little at the top and bottom */
-    .phone { height: max(250px, min(calc(100svh - 300px), 560px)); aspect-ratio: 1170 / 2391; border-width: 0; box-shadow: none; background-color: #000; background-position: 50% 100%; }
-    .phone video { object-position: 50% 100%; } /* Crop only the status bar of the recording. */
-    /* Phone on top, notes below; the notes scroll inside their own area */
-    .slide-inner { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
-    .sticker { flex: none; align-self: center; }
-    .copy { position: relative; flex: 1; max-width: none; min-height: 0; overflow-y: auto; touch-action: pan-y; }
-    .copy h2 { padding-right: 52px; }
-    .copy .notes { display: none; }
-    .notes-btn { display: grid; }
-    .slide.show-notes .sticker { display: none; }
-    .slide.show-notes .copy .notes { display: grid; }
-    .topbar h1 { font-size: 20px; }
-    .topbar p { font-size: 14px; }
-    .copy h2 { font-size: 22px; }
-    .copy .summary { margin-top: 6px; font-size: 16px; }
-    .copy .notes { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
-    .copy .notes dt { padding: 14px 0 2px; border: 0; white-space: normal; font-size: 14px; }
-    .copy .notes dd { padding: 0 0 14px; font-size: 16px; }
-    .copy .notes.points dt { padding: 14px 0 6px; font-size: 19px; }
-    .copy .notes.points dd { padding: 0 0 14px; font-size: 15px; }
-    .pager { padding: 16px var(--edge) 20px; }
-    .swatch { height: 24px; padding: 0 4px; }
-    .swatch::before { width: 6px; height: 6px; }
-    .swatch[aria-current="true"]::before { width: 18px; }
-    .hint { display: none; }
+    .rail { display: block; align-self: center; }
+    .strip { padding: 24px var(--inset) 16px 24px; }
+    .pager, .js .pager.no-js-hide { display: none; }
+  }
+  .glide .track.is-glide .pin {
+    position: sticky; top: 0; height: 100vh;
+    padding-top: 56px; padding-bottom: 0;
+    overflow: hidden;
+  }
+  .glide .track .viewport { container-type: inline-size; }
+  .glide .track.is-glide .viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 16px), transparent 100%);
+  }
+  .glide .track .strip { padding: 24px var(--strip-end) 24px var(--strip-start); }
+  .glide .track.is-glide .strip { will-change: transform; }
+  .glide .frame.wide figure {
+    --duo-w: min(calc(var(--h) * 1600 / 1126), calc(100cqi - var(--strip-start) - var(--strip-end)));
+    --duo-h: min(var(--h), calc((100cqi - var(--strip-start) - var(--strip-end)) * 1126 / 1600));
+  }
+  .glide .frame.web figure {
+    --web-w: min(calc(var(--h) * 1440 / 900), calc(100cqi - var(--strip-start) - var(--strip-end)));
+    --web-h: min(var(--h), calc((100cqi - var(--strip-start) - var(--strip-end)) * 900 / 1440));
+  }
+  .glide #side-project .arrow, .glide #side-project .break { height: min(var(--h), calc((100cqi - var(--strip-start) - var(--strip-end)) * 900 / 1440)); }
+
+  .rail-title { margin: 0 0 16px; color: var(--mute); line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
+  .rail-count { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+  .rail-count b { font: 600 24px/1 var(--sans); letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .rail-count span { color: var(--mute); }
+  .rail-bar { height: 2px; margin: 16px 0 20px; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
+  .rail-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  .steps { position: relative; }
+  .step-pill {
+    position: absolute; left: -8px; right: 0; top: 0; height: 36px; z-index: 0;
+    background: var(--surface-2); border-radius: var(--r-xs);
+    opacity: 0; pointer-events: none; will-change: transform, height;
+    transition: transform .36s var(--ease), height .28s var(--ease), opacity .24s var(--ease);
+  }
+  .steps button {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; width: calc(100% + 8px);
+    padding: 8px; margin-left: -8px; border: 0; border-radius: var(--r-xs); background: none; text-align: left;
+    color: var(--mute); font: 400 14px/20px var(--sans); cursor: pointer;
+    transition: color .2s;
+  }
+  .steps button:hover { color: var(--ink); }
+  .steps svg { width: 12px; height: 12px; color: var(--accent); opacity: 0; transform: translateX(-4px); transition: opacity .26s, transform .36s var(--ease); }
+  .steps button[aria-current="step"] { color: var(--ink); }
+  .steps button[aria-current="step"] svg { opacity: 1; transform: none; }
+
+  /* ——— Lightbox ——— */
+  html.lb-lock { overflow: hidden; }
+  .lightbox {
+    width: 100%; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 24px; border: 0; overscroll-behavior: contain;
+    background: rgb(10 10 12 / .93); color: var(--ink);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    opacity: 0; transition: opacity .24s var(--ease);
+  }
+  .lightbox.is-shown { opacity: 1; }
+  .lightbox::backdrop { background: transparent; }
+  .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
+  .lb-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .lb-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; color: var(--soft); font-size: 14px; line-height: 20px; }
+  .lb-meta .mono { color: var(--accent); }
+  .lb-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+  .lb-btn {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    cursor: pointer;
+  }
+  .lb-btn[hidden] { display: none; }
+  .lb-btn .ic { width: 18px; height: 18px; }
+  .lb-stage {
+    display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+    min-width: 0; min-height: 0; overflow: auto; touch-action: pan-y;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+    border-radius: var(--r-sm); outline: 1px solid var(--border-strong); outline-offset: -1px;
+    transform: scale(.96); transition: transform .28s var(--ease);
+    cursor: zoom-in;
+  }
+  .lightbox.is-shown .lb-stage img { transform: scale(1); }
+  .lightbox.is-shown .lb-stage img.is-zoomed { transform: scale(1.65); cursor: zoom-out; }
+  .lb-hint { margin: 0; text-align: center; color: var(--mute); }
+  @media (pointer: coarse) {
+    .lb-hint { display: none; }
+  }
+
+  /* ——— Running head: appears once the nameplate scrolls away ——— */
+  .runhead {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    background: var(--surface-glass); border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    transform: translateY(-101%); transition: transform .45s var(--ease);
+  }
+  .runhead.is-on { transform: none; }
+  .runhead .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 55px; }
+  .runhead .masthead { font-size: 18px; justify-self: start; }
+  .runhead .where { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .runhead-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+  .runhead .step { color: var(--mute); white-space: nowrap; }
+  .read-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+  .read-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+
+  /* ——— Contact ——— */
+  .end { padding-top: 168px; padding-bottom: 48px; scroll-margin-top: 56px; }
+  .contact {
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+    padding: 48px;
+    border: 1px solid var(--border); border-radius: var(--r-lg);
+    background: var(--surface-1) radial-gradient(ellipse 58% 160% at 100% 0, var(--accent-soft), transparent 76%);
+    box-shadow: inset 0 1px 0 rgb(255 224 196 / .10);
+    transition: border-color .3s var(--ease);
+  }
+  .contact:hover, .contact:focus-within { border-color: var(--border-strong); }
+  .contact h2 { margin: 0; font: 500 clamp(36px, 5vw, 64px)/1.04 var(--serif); letter-spacing: -.02em; }
+  .contact p { margin: 16px 0 0; color: var(--soft); }
+  .contact .btn { position: relative; padding: 12px 24px; }
+  .colophon { display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; color: var(--mute); }
+  .colophon a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: color .2s; }
+  .colophon a:hover { color: var(--ink); }
+  .colophon .ic { width: 16px; height: 16px; }
+
+  /* ——— Entrances ——— */
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js .mask > span { transform: translateY(110%); transition: transform 1.1s var(--ease); transition-delay: var(--d, 0ms); }
+  .js .mask.is-in > span { transform: none; }
+  .js .rule { transform: scaleX(0); transition: transform 1.4s var(--ease) .25s; }
+  .js .rule.is-in { transform: none; }
+
+  /* ——— Smaller screens ——— */
+  @media (max-width: 1260px) {
+    .nav { gap: 14px; font-size: 13px; }
+    .nav .nav-side { padding-left: 14px; }
+    .bar { gap: 16px; }
+  }
+  @media (max-width: 1140px) {
+    .nav { display: none; }
+    .bar-actions { position: relative; }
+    .bar .jump { display: flex; position: static; }
+    .bar .jump-toggle { min-height: 44px; }
+  }
+  @media (max-width: 1080px) {
+    .about-head, .about-copy { grid-column: 1 / -1; }
+    .about-copy { margin-top: 16px; }
+    .lead { padding-bottom: 96px; }
+    .lead-photo .inset { right: 24px; }
+    .numeral-wrap { grid-column: 1 / -1; }
+    .title, .built, .stack { grid-column: 1 / -1; }
+    .title { margin-top: 24px; }
+  }
+  @media (max-width: 720px) {
+    :root { --h: min(60svh, 500px); }
+    .bar { padding-top: 20px; }
+    .about { margin-top: 40px; }
+    .lead { padding-top: 32px; }
+    .lead-banner { margin-bottom: 20px; }
+    .lead-photo .inset {
+      right: 12px; bottom: -48px; width: 28%;
+      box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--border), 0 28px 64px rgb(0 0 0 / .68);
+    }
+    .lead-photo figcaption { max-width: 62%; }
+    .head { padding-top: 96px; padding-bottom: 24px; }
+    .numeral { font-size: 120px; }
+    .deck { font-size: 17px; }
+    .built { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+    .arrow { width: 48px; }
+    .arrow::before { margin-left: 4px; }
+    .arrow::after { margin-right: 4px; }
+    .frame + .frame { margin-left: 24px; }
+    .arrow svg { width: 24px; height: 24px; padding: 5px; }
+    .break { width: 64px; }
+    .runhead .step { display: none; }
+    .runhead .wrap { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+    .runhead .where { justify-self: center; max-width: 100%; font-size: 11px; }
+    .lightbox { padding: 16px; }
+    .lb-bar { gap: 12px; padding-bottom: 12px; }
+    .lb-meta { flex-direction: column; font-size: 13px; }
+    .lb-meta .mono { font-size: 11px; line-height: 16px; }
+    .end { padding-top: 112px; }
+    .contact { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    .pin { padding-bottom: 48px; }
+  }
+  @media (max-width: 380px) {
+    :root { --edge: 16px; }
+    .bar, .bar-actions { gap: 8px; }
+    .bar .btn, .jump-toggle { padding-inline: 8px; }
+    .colophon { flex-wrap: wrap; font-size: 11px; }
+    .lb-bar { flex-direction: column-reverse; align-items: stretch; }
+    .lb-actions { justify-content: flex-end; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .swatch::before, .hint { transition: none; }
+    *, *::before, *::after { transition: none !important; }
+    .js [data-reveal], .js .mask > span, .js .rule { opacity: 1; transform: none; }
+    .numeral-wrap, .frame figure, .frame.is-on figure { transform: none !important; }
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<header class="topbar">
-  <div>
-    <div class="name">
-    <h1>WANG YU CYUAN</h1>
-  <a class="li" href="https://www.linkedin.com/in/%E6%B7%AF%E9%8A%93-%E7%8E%8B-57a98b244" target="_blank" rel="noopener" aria-label="LinkedIn">
-    <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.4H2.6V6h2.3v7.4ZM3.7 5a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.4h-2.3V9.8c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9v3.7H6.2V6h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v4Z"/></svg>
-  </a>
+<div class="ambient" aria-hidden="true"></div>
+
+<div class="runhead">
+  <div class="wrap">
+    <a class="masthead" href="#top">Portfolio</a>
+    <span class="where mono"></span>
+    <div class="runhead-right">
+      <span class="step mono"></span>
+      <div class="jump">
+        <button type="button" class="jump-toggle" aria-expanded="false">Features <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg></button>
+        <div class="jump-list">
+          <a href="#ai-agent"><span class="mono">01</span>AI Agent</a>
+          <a href="#ai-hairstyle"><span class="mono">02</span>AI Hairstyle</a>
+          <a href="#ai-wardrobe"><span class="mono">03</span>AI Wardrobe</a>
+          <a href="#object-removal"><span class="mono">04</span>Object Removal</a>
+          <a href="#history"><span class="mono">05</span>History</a>
+          <a href="#credit-system"><span class="mono">06</span>Credit System</a>
+          <a href="#iphone-duo"><span class="mono">07</span>iPhone Duo</a>
+          <hr class="jump-div">
+          <a href="#side-project"><span class="mono">08</span>Side Project</a>
+        </div>
+      </div>
     </div>
-    <p>Portfolio · iOS features I built for YouCam Makeup</p>
   </div>
+  <div class="read-bar" aria-hidden="true"><i></i></div>
+</div>
+
+<header class="wrap">
+  <nav class="bar" aria-label="Features">
+    <a class="masthead" href="#top">Portfolio</a>
+    <ol class="nav">
+      <li><a href="#ai-agent"><span class="mono">01</span>AI Agent</a></li>
+      <li><a href="#ai-hairstyle"><span class="mono">02</span>AI Hairstyle</a></li>
+      <li><a href="#ai-wardrobe"><span class="mono">03</span>AI Wardrobe</a></li>
+      <li><a href="#object-removal"><span class="mono">04</span>Object Removal</a></li>
+      <li><a href="#history"><span class="mono">05</span>History</a></li>
+      <li><a href="#credit-system"><span class="mono">06</span>Credit System</a></li>
+      <li><a class="duo" href="#iphone-duo"><span class="mono">07</span>iPhone Duo</a></li>
+      <li class="nav-side"><a class="side" href="#side-project"><span class="mono">08</span>Side Project</a></li>
+    </ol>
+    <div class="bar-actions">
+      <div class="jump">
+        <button type="button" class="jump-toggle" aria-expanded="false">Features <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg></button>
+        <div class="jump-list">
+          <a href="#ai-agent"><span class="mono">01</span>AI Agent</a>
+          <a href="#ai-hairstyle"><span class="mono">02</span>AI Hairstyle</a>
+          <a href="#ai-wardrobe"><span class="mono">03</span>AI Wardrobe</a>
+          <a href="#object-removal"><span class="mono">04</span>Object Removal</a>
+          <a href="#history"><span class="mono">05</span>History</a>
+          <a href="#credit-system"><span class="mono">06</span>Credit System</a>
+          <a href="#iphone-duo"><span class="mono">07</span>iPhone Duo</a>
+          <hr class="jump-div">
+          <a href="#side-project"><span class="mono">08</span>Side Project</a>
+        </div>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/%E6%B7%AF%E9%8A%93-%E7%8E%8B-57a98b244" target="_blank" rel="noopener">LinkedIn <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
+    </div>
+  </nav>
+  <div class="about">
+    <div class="about-head">
+      <h1 class="about-title mask" data-load><span>About me</span></h1>
+      <p class="about-role mono" data-reveal style="--d: 120ms">iOS &amp; Flutter Engineer · Swift / Dart</p>
+    </div>
+    <p class="about-copy" data-reveal style="--d: 220ms">I am Wang Yu Cyuan, an iOS engineer building AI photo and video features in YouCam Makeup. My work covers editing tools, Flutter modules, and dual-pane layouts for iPhone Duo.</p>
+  </div>
+  <div class="rule" data-load></div>
 </header>
 
-<main class="stage" aria-roledescription="carousel" aria-label="Features I built in YouCam Makeup">
-  <!-- One <section> per feature. Copy a block, then change the shade, the video and the text. Keep each note to one or two sentences. -->
-  <section class="slide" style="--shade: #A3164F">
-    <div class="slide-inner">
-      <div class="copy">
-        <h2>AI Hairstyle</h2>
-        <div class="copy-body">
-          <p class="summary">Try a new cut before you go to the salon. Pick hairstyles for women or men, and AI puts them on your photo.</p>
-          <dl class="notes points">
-            <div><dt>How it's built</dt><dd><ul class="tech">
-              <li><b>Smooth at every step</b>Images pre-decoded, progress shown at once, and taps guarded against double actions</li>
-              <li><b>Keep browsing while AI works</b>Task queue that sends renders to the server and polls for the results</li>
-              <li><b>Nothing is lost when you leave</b>Results kept on the server and cached on the device for History</li>
-              <li><b>One codebase for iOS and Android</b>Flutter module inside the native app, with a Pigeon bridge to Swift</li>
-            </ul></dd></div>
-            <div><dt>Stack</dt><dd>Swift / Flutter / Dart / Pigeon / SQLite / Firebase / Push Notification</dd></div>
-          </dl>
-        </div>
+<section class="lead wrap" aria-label="Introduction">
+  <figure class="lead-banner">
+    <div class="shot"><img src="assets/shots/home/app-store-banner.webp" width="1565" height="406" alt="YouCam Makeup on the App Store, rated 4.6 stars in Photo and Video by Perfect Mobile Corp." fetchpriority="high"></div>
+  </figure>
+  <figure class="lead-photo">
+    <div class="shot"><img src="assets/shots/home/duo-02-home-en-history-toast.webp" width="1600" height="1126" alt="YouCam Makeup home screen on iPhone Duo" fetchpriority="high"></div>
+    <div class="shot inset"><img src="assets/shots/home/iphone-01-home-history-toast.webp" width="720" height="1559" alt="YouCam Makeup home screen on iPhone"></div>
+    <figcaption class="mono">YouCam Makeup on iPhone Duo and iPhone. See section 05 for the History module.</figcaption>
+  </figure>
+</section>
+
+<main>
+  <!-- One <section class="feature"> per feature. In the strip, put an .arrow between two steps
+       and a .break where a new group starts. The rail and the counters are built from the strip. -->
+
+  <section class="feature" id="ai-agent" aria-labelledby="h-agent">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>01</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-agent"><span>AI Agent</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">One chat window connects to every editing feature in YouCam Makeup. Users describe the look they want in plain text, and the agent runs photo and video tools in sequence without menu navigation.</p>
       </div>
-      <div class="phone">
-        <p class="empty"></p>
-        <video src="assets/videos/feature-1.mp4" data-poster="assets/videos/feature-1.webp" muted loop playsinline preload="none"></video>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>All app tools in one chat</dt><dd>The chat window routes requests to editing, styling, retouching, and video features in the app.</dd></div>
+        <div><dt>Multi-step editing in one thread</dt><dd>Users can ask for recommendations, tap Try it on a suggested look, and turn the edited photo into a five-second video in the same thread.</dd></div>
+        <div><dt>Live quota and credit state</dt><dd>The header displays remaining daily queries and current credit balance during the conversation.</dd></div>
+        <div><dt>Inline preview and direct export</dt><dd>Users play generated photos and videos inside the thread, save the file, or request another edit.</dd></div>
+      </dl>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="AI Agent, steps">
+          <ol class="strip">
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-02-welcome.webp" width="720" height="1559" alt="AI Agent welcome message with suggested prompts" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Start from a prompt</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-03-face-shape-prompt.webp" width="720" height="1559" alt="A photo sent with the request: recommend hairstyles suitable for my face shape" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Ask what suits your face</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-04-hairstyle-recommendations.webp" width="720" height="1559" alt="Three recommended hairstyles, each with a Try it button" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Get three styles to try</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-05-style-applied.webp" width="720" height="1559" alt="The Long Boho Waves style applied to the photo in the chat" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Apply one in the chat</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-06-video-generated.webp" width="720" height="1559" alt="A five-second video made from the photo, shown in the chat" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Turn the photo into video</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-07-video-player.webp" width="720" height="1559" alt="The video playing full screen with a download button" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Play and save it</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
       </div>
     </div>
   </section>
 
-  <section class="slide" style="--shade: #5E2B55">
-    <div class="slide-inner">
-      <div class="copy">
-        <h2>AI Wardrobe</h2>
-        <div class="copy-body">
-          <p class="summary">Try outfits on your own photo, from themed collections or a look found on the web. Render many at once.</p>
-          <dl class="notes points">
-            <div><dt>How it's built</dt><dd><ul class="tech">
-              <li><b>Many outfits in one tap</b>Batch mode sends all chosen outfits at once; each result shows when ready</li>
-              <li><b>Switch back without waiting</b>Results cached by outfit and body area, so a finished look shows at once</li>
-              <li><b>Bring your own outfit</b>Upload a photo or search the web; both use the same render queue</li>
-              <li><b>Smooth through long collections</b>Cached thumbnails, and tabs that jump straight to their part of the list</li>
-            </ul></dd></div>
-            <div><dt>Stack</dt><dd>Swift / Flutter / Dart / Pigeon / SQLite / Firebase / Push Notification</dd></div>
-          </dl>
-        </div>
+  <section class="feature" id="ai-hairstyle" aria-labelledby="h-hair">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>02</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-hair"><span>AI Hairstyle</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">Users pick hairstyles for women or men and preview them on their own photo before visiting a salon.</p>
       </div>
-      <div class="phone">
-        <p class="empty"></p>
-        <video src="assets/videos/feature-3.mp4" data-poster="assets/videos/feature-3.webp" muted loop playsinline preload="none"></video>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Pre-decoded images and tap guards</dt><dd>The client pre-decodes images, shows progress right away, and blocks duplicate taps during submission.</dd></div>
+        <div><dt>Background render queue</dt><dd>A task queue submits renders to the server and polls for results while the user keeps browsing.</dd></div>
+        <div><dt>Server and local result cache</dt><dd>The app stores finished renders on the server and caches them on the device so History loads them later.</dd></div>
+        <div><dt>Shared iOS and Android module</dt><dd>One Flutter module runs inside both native apps and talks to Swift through a Pigeon bridge.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Swift</span>
+        <span class="stack-chip mono">Flutter</span>
+        <span class="stack-chip mono">Dart</span>
+        <span class="stack-chip mono">Pigeon</span>
+        <span class="stack-chip mono">SQLite</span>
+        <span class="stack-chip mono">Firebase</span>
+        <span class="stack-chip mono">Push Notification</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="AI Hairstyle, steps">
+          <ol class="strip">
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-01-style-picker.webp" width="720" height="1559" alt="Hairstyle picker with female and male styles" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Pick the styles to try</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-02-batch-processing.webp" width="720" height="1559" alt="Processing message: you can view the results later in History" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Keep browsing while AI works</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-03-result-undercut.webp" width="720" height="1559" alt="Result: dark brown undercut" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Result: undercut</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-04-result-middle-part.webp" width="720" height="1559" alt="Result: chestnut middle part" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Result: middle part</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-05-result-topknot.webp" width="720" height="1559" alt="Result: dark topknot" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Result: topknot</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-06-result-wolf-cut.webp" width="720" height="1559" alt="Result: surfer wolf cut" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Result: wolf cut</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
       </div>
     </div>
   </section>
 
-  <section class="slide" style="--shade: #D9578A">
-    <div class="slide-inner">
-      <div class="copy">
-        <h2>Object Removal</h2>
-        <div class="copy-body">
-          <p class="summary">Remove people or things from a photo. Let AI find them, or mark them with a tap, brush or lasso.</p>
-          <dl class="notes points">
-            <div><dt>How it's built</dt><dd><ul class="tech">
-              <li><b>Four ways to choose</b>Auto, tap, brush and lasso draw on one mask, with an eraser and soft edges</li>
-              <li><b>Undo across every tool</b>Each edit keeps its own mask and result as one step</li>
-              <li><b>No leftovers when you deselect</b>A GPU fragment shader erases an AI-found object's mask, soft edges included</li>
-              <li><b>On the device or in the cloud</b>Essential runs a Core ML model on the device; Advanced uses the AI server</li>
-            </ul></dd></div>
-            <div><dt>Stack</dt><dd>Swift / Flutter / Dart / HookWidget / Pigeon / Core ML / GLSL / Firebase</dd></div>
-          </dl>
-        </div>
+  <section class="feature" id="ai-wardrobe" aria-labelledby="h-wardrobe">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>03</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-wardrobe"><span>AI Wardrobe</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">Users try outfits on their own photo using themed collections, uploaded images, or web search. Batch mode renders several looks at once.</p>
       </div>
-      <div class="phone">
-        <p class="empty"></p>
-        <video src="assets/videos/feature-4.mp4" data-poster="assets/videos/feature-4.webp" muted loop playsinline preload="none"></video>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Batch outfit rendering</dt><dd>Batch mode sends every selected outfit in one request and displays each result as it finishes.</dd></div>
+        <div><dt>Cache by outfit and body area</dt><dd>The app caches completed looks by outfit and body region, so switching back shows the image without a second render.</dd></div>
+        <div><dt>Custom uploads and web search</dt><dd>Users can upload an outfit photo or search the web, and both paths feed the same render queue.</dd></div>
+        <div><dt>Indexed collection scrolling</dt><dd>Cached thumbnails keep long grids responsive, and category tabs jump directly to their section in the list.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Swift</span>
+        <span class="stack-chip mono">Flutter</span>
+        <span class="stack-chip mono">Dart</span>
+        <span class="stack-chip mono">Pigeon</span>
+        <span class="stack-chip mono">SQLite</span>
+        <span class="stack-chip mono">Firebase</span>
+        <span class="stack-chip mono">Push Notification</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="AI Wardrobe, steps">
+          <ol class="strip">
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-01-batch-rendering-peacock.webp" width="720" height="1559" alt="Several outfits rendering at once; the peacock cocktail dress is shown" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Render many outfits at once</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-02-result-floral-ballgown.webp" width="720" height="1559" alt="Result: floral satin ballgown" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Result: satin ballgown</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-03-result-grecian-gown.webp" width="720" height="1559" alt="Result: Grecian urn gown" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Result: Grecian gown</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-04-result-peacock-upload.webp" width="720" height="1559" alt="The Upload tile at the start of the outfit list" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Upload your own outfit</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
       </div>
     </div>
   </section>
 
-  <section class="slide" style="--shade: #8E5B6E">
-    <div class="slide-inner">
-      <div class="copy">
-        <h2>Body Tuner</h2>
-        <div class="copy-body">
-          <p class="summary">Reshape the shoulders, neck, chest, arms, upper arms, forearms, waist, waistline, belly, abs, hips and legs, each with its own slider. AI finds every part on the photo.</p>
-          <dl class="notes points">
-            <div><dt>How it's built</dt><dd><ul class="tech">
-              <li><b>Finds the body for you</b>In-house on-device AI engine, wired in with models that download on first use</li>
-              <li><b>Smooth slider, no lag</b>A render queue that drops old frames, so only the latest slider value is drawn</li>
-              <li><b>Background stays straight</b>BG Protect keeps the warp off walls and lines behind the body</li>
-              <li><b>Undo any step</b>Every change, AI server results included, is one step in one history</li>
-            </ul></dd></div>
-            <div><dt>Stack</dt><dd>Swift / Objective-C / GPUImage / Firebase</dd></div>
-          </dl>
-        </div>
+  <section class="feature" id="object-removal" aria-labelledby="h-removal">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>04</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-removal"><span>Object Removal</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">Users remove people or objects from a photo. The app can detect subjects on its own, or users can mark them with a tap, brush, or lasso.</p>
       </div>
-      <div class="phone">
-        <p class="empty"></p>
-        <video src="assets/videos/feature-5.mp4" data-poster="assets/videos/feature-5.webp" muted loop playsinline preload="none"></video>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Four selection tools on one mask</dt><dd>Auto-detect, tap, brush, and lasso draw onto one shared mask that supports an eraser and soft edges.</dd></div>
+        <div><dt>Per-step undo history</dt><dd>Each edit stores its own mask and output image as one undo step across all tools.</dd></div>
+        <div><dt>Clean deselection with GLSL</dt><dd>A GPU fragment shader clears the mask of a deselected object, including feathered edges.</dd></div>
+        <div><dt>On-device and cloud models</dt><dd>Essential mode runs a Core ML model on the device. Advanced mode sends the photo to the AI server.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Swift</span>
+        <span class="stack-chip mono">Flutter</span>
+        <span class="stack-chip mono">Dart</span>
+        <span class="stack-chip mono">HookWidget</span>
+        <span class="stack-chip mono">Pigeon</span>
+        <span class="stack-chip mono">Core ML</span>
+        <span class="stack-chip mono">GLSL</span>
+        <span class="stack-chip mono">Firebase</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="Object Removal, steps">
+          <ol class="strip">
+            <li class="break"><span>Tap</span></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-02-tap-mask.webp" width="720" height="1559" alt="A tap marks the girl and the cat in red" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Tap to select</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-03-tap-removed.webp" width="720" height="1559" alt="The girl and the cat are removed; the view behind them is filled in" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Removed with one tap</span></figcaption></figure></li>
+            <li class="break"><span>Lasso</span></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-04-lasso-drawing.webp" width="720" height="1559" alt="A lasso drawn around the island, with a magnifier in the corner" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Draw around it</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="The lasso turns into a red mask over the island" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">The lasso becomes a mask</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot shot-compare"><img src="assets/shots/object-removal/iphone-06-lasso-removed.webp" width="720" height="1559" alt="The island is removed; open sea remains" loading="lazy" decoding="async"><img class="compare-before" src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="" aria-hidden="true" loading="lazy" decoding="async"><button type="button" class="compare-btn" aria-label="Hold to compare before and after">Hold to compare</button></div><figcaption><span class="n">05</span><span class="t">The island is gone</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
       </div>
     </div>
   </section>
 
-  <section class="slide" style="--shade: #B88A74">
-    <div class="slide-inner">
-      <div class="copy">
-        <h2>History</h2>
-        <div class="copy-body">
-          <p class="summary">Every AI result in one place. Filter by feature and switch between photos and videos.</p>
-          <dl class="notes points">
-            <div><dt>How it's built</dt><dd><ul class="tech">
-              <li><b>One list for every AI feature</b>Each feature plugs in its own source, and the page merges them by date</li>
-              <li><b>Results update by themselves</b>One shared poller with quotas and backoff checks your newest task first</li>
-              <li><b>Fast to open, however many features</b>Each feature's database opens on first use, and counts load with the menu</li>
-              <li><b>Shared by 4 apps</b>One Flutter module with immutable state</li>
-            </ul></dd></div>
-            <div><dt>Stack</dt><dd>Flutter / Dart / Riverpod + HookWidget / SQLite / Firebase</dd></div>
-          </dl>
-        </div>
+  <section class="feature" id="history" aria-labelledby="h-history">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>05</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-history"><span>History</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">History collects every AI output in one list. Users filter by feature and switch between photos and videos.</p>
       </div>
-      <div class="phone">
-        <p class="empty"></p>
-        <video src="assets/videos/feature-2.mp4" data-poster="assets/videos/feature-2.webp" muted loop playsinline preload="none"></video>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Unified multi-feature feed</dt><dd>Each AI feature registers its own data source, and History merges all records by date.</dd></div>
+        <div><dt>Shared background poller</dt><dd>One poller with quotas and backoff checks the newest pending task first and updates rows when renders finish.</dd></div>
+        <div><dt>Lazy database initialization</dt><dd>Each feature opens its SQLite database on first access, and item counts load only when the filter menu opens.</dd></div>
+        <div><dt>Shared across four apps</dt><dd>One Flutter module with Riverpod and immutable state runs in four YouCam apps.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Flutter</span>
+        <span class="stack-chip mono">Dart</span>
+        <span class="stack-chip mono">Riverpod + HookWidget</span>
+        <span class="stack-chip mono">SQLite</span>
+        <span class="stack-chip mono">Firebase</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="History, steps">
+          <ol class="strip">
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-01-list-hair-retouch.webp" width="720" height="1559" alt="History list filtered to Hair Retouch, with photo and video tabs" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Every result in one list</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-02-result-detail-hair-retouch.webp" width="720" height="1559" alt="One result open, with Save, Edit Photo, Try Again, Animate and Share" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Open one to save or share</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="credit-system" aria-labelledby="h-credits">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>06</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-credits"><span>Credit System</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">An account-bound credit wallet used by every AI feature. Users sign in with Apple, Google, or verified email, buy credits through In-App Purchase, and keep their balance tied to their account.</p>
+      </div>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Account-bound wallet</dt><dd>Users sign in with Apple, Google, or one-time-passcode email through Firebase Auth. Keychain stores the session so credits stay tied to the account.</dd></div>
+        <div><dt>In-App Purchase and subscription buckets</dt><dd>The wallet tracks pay-as-you-go purchases alongside expiring subscription allowances and refreshes balances after each purchase or account bind.</dd></div>
+        <div><dt>Standalone Swift framework</dt><dd>The module ships as a standalone UIKit framework with Objective-C bridging, async initialization guards, and balance notifications.</dd></div>
+        <div><dt>Daily ledger and failure refunds</dt><dd>The ledger logs each AI render by day with the exact credit delta. Failed server renders return credits to the wallet.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Swift</span>
+        <span class="stack-chip mono">UIKit</span>
+        <span class="stack-chip mono">Sign in with Apple</span>
+        <span class="stack-chip mono">Google Sign-In</span>
+        <span class="stack-chip mono">Firebase Auth</span>
+        <span class="stack-chip mono">StoreKit IAP</span>
+        <span class="stack-chip mono">Keychain</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="Credit System, steps">
+          <ol class="strip">
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-01-settings-card.webp" width="720" height="1559" alt="Settings with the My Credits card: subscription and pay-as-you-go balances" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Balance in Settings</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-02-credit-ledger.webp" width="720" height="1559" alt="Credit ledger by day: each hair retouch costs 2 credits, a failed one returns 2" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Every charge and refund</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
+      </div>
+    </div>
+  </section>
+  <section class="feature" id="iphone-duo" aria-labelledby="h-duo">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>07</div></div>
+      <div class="title">
+        <h2 class="mask" id="h-duo"><span>iPhone Duo</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">Dual-pane layouts built for the unfolded iPhone Duo. On the wide display, each feature places the canvas and controls side by side.</p>
+      </div>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Adaptive split-pane layouts</dt><dd>On 1.42:1 screens, compact bottom sheets become persistent side-by-side panels.</dd></div>
+        <div><dt>Full-size canvas beside picker</dt><dd>The portrait stays at full height on the left while users browse multi-column styles on the right.</dd></div>
+        <div><dt>Master-detail History view</dt><dd>History replaces push navigation with a batch list on the left and a result inspector on the right.</dd></div>
+        <div><dt>Right-edge action rail</dt><dd>Primary editing buttons sit along the right edge within thumb reach for two-handed use.</dd></div>
+      </dl>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="iPhone Duo, layouts">
+          <ol class="strip">
+            <li class="frame wide"><figure><div class="shot"><img class="img-duo" src="assets/shots/ai-hairstyle/duo-01-style-picker.webp" width="1600" height="1126" alt="AI Hairstyle on iPhone Duo: the photo on the left, the style picker on the right" decoding="async"><img class="img-phone" src="assets/shots/ai-hairstyle/iphone-01-style-picker.webp" width="720" height="1559" alt="AI Hairstyle on iPhone: single-column style picker" decoding="async"></div><figcaption><span class="n">01</span><span class="t">AI Hairstyle: photo and styles</span></figcaption></figure></li>
+            <li class="frame wide"><figure><div class="shot"><img class="img-duo" src="assets/shots/ai-wardrobe/duo-01-outfit-picker.webp" width="1600" height="1126" alt="AI Wardrobe on iPhone Duo: the photo on the left, the outfit picker on the right" decoding="async"><img class="img-phone" src="assets/shots/ai-wardrobe/iphone-01-batch-rendering-peacock.webp" width="720" height="1559" alt="AI Wardrobe on iPhone: single-column outfit picker" decoding="async"></div><figcaption><span class="n">02</span><span class="t">AI Wardrobe: photo and outfits</span></figcaption></figure></li>
+            <li class="frame wide"><figure><div class="shot"><img class="img-duo" src="assets/shots/history/duo-01-split-view.webp" width="1600" height="1126" alt="History on iPhone Duo: the list on the left, one result on the right" decoding="async"><img class="img-phone" src="assets/shots/history/iphone-01-list-hair-retouch.webp" width="720" height="1559" alt="History on iPhone: single-column results list" decoding="async"></div><figcaption><span class="n">03</span><span class="t">History: list and result</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="side-project" aria-labelledby="h-side-project">
+    <div class="head wrap">
+      <div class="numeral-wrap" aria-hidden="true"><div class="numeral" data-reveal>08</div></div>
+      <div class="title">
+        <p class="kicker mono" data-reveal>Full-stack AI job-search agent</p>
+        <h2 class="mask" id="h-side-project"><span>Side Project</span></h2>
+        <p class="deck" data-reveal style="--d: 120ms">A personal AI job-search agent that crawls ATS APIs and job boards every day, repairs broken scrapers through automated pull requests, scores roles against a locked resume, and drafts audited applications.</p>
+      </div>
+      <dl class="built" data-reveal style="--d: 220ms">
+        <div><dt>Hiring trends and locked career profile</dt><dd>The app tracks 12-month job volume across 14 engineering domains. It parses PDF or Markdown resumes into a locked Candidate Profile used as the scoring baseline.</dd></div>
+        <div><dt>Self-healing daily ingestion pipeline</dt><dd>Cloud Run jobs crawl Greenhouse, Lever, Ashby, Cake, and over 100 company pages every day. A repair routine groups failures by fingerprint, writes tests and fixes on isolated branches under pytest, ruff, and protected-path checks, and opens pull requests with Cloud Storage evidence for Telegram approval.</dd></div>
+        <div><dt>Right-click contextual card chat</dt><dd>Right-clicking a job card opens an inline composer pre-filled with the job ID and quick prompts for fit checks, interview prep, and saved-role comparisons.</dd></div>
+        <div><dt>Resume-grounded scoring and zero-cost filtering</dt><dd>Gemini scores each role across Tech, Domain, and Threshold Fit. Filters, score thresholds, and strict or broad modes run in SQL with zero token cost.</dd></div>
+        <div><dt>Clustered shortlist and cached prep</dt><dd>Saved roles group into locked interview tracks with cached Gemini prep bundles covering strengths, skill gaps, and study topics. Users can also import manual job descriptions by modal or Chrome bookmarklet.</dd></div>
+        <div><dt>Generative A2UI and model tracing</dt><dd>The Flutter Web assistant streams interactive cards over Server-Sent Events and audits tailored Typst resumes against source evidence. Langfuse and an in-app trace drawer record FAST, AGENT, and STRONG model calls.</dd></div>
+      </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Gemini API</span>
+        <span class="stack-chip mono">Structured Outputs</span>
+        <span class="stack-chip mono">Tiered Model Routing</span>
+        <span class="stack-chip mono">A2UI · SSE</span>
+        <span class="stack-chip mono">Search Grounding</span>
+        <span class="stack-chip mono">Truthfulness Audit</span>
+        <span class="stack-chip mono">Langfuse</span>
+        <span class="stack-chip mono">PostgreSQL + pgvector</span>
+        <span class="stack-chip mono">FastAPI</span>
+        <span class="stack-chip mono">Flutter Web</span>
+        <span class="stack-chip mono">Playwright</span>
+        <span class="stack-chip mono">Typst</span>
+        <span class="stack-chip mono">Cloud Run</span>
+        <span class="stack-chip mono">Cloudflare Workers</span>
+      </p>
+    </div>
+    <div class="track">
+      <div class="pin">
+        <div class="rail"></div>
+        <div class="viewport" tabindex="0" aria-label="Side Project, workflow">
+          <ol class="strip">
+            <li class="break"><span>Discover</span></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01-trends.webp" width="1440" height="900" alt="Trends view showing 12-month hiring demand curves across 14 engineering domains, with AI Agent highlighted at 4,820 roles and 129 percent growth" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Track 12-month hiring trends</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01b-trends-subtracks.webp" width="1440" height="900" alt="AI Agent domain drill-down showing five sub-tracks, led by Agent Infra with 1,240 roles and 202 percent growth" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Drill into AI Agent sub-tracks</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01c-trends-skills.webp" width="1440" height="900" alt="Agent Infra required skills breakdown grouped into Core, Common, and Nice to have bars, beside a personal gap panel showing Have and Missing skills" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Inspect required skills and gaps</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-02-profile.webp" width="1440" height="900" alt="Career Profile extracted from a resume, displaying target roles, 35 structured skills, locations, work mode, and experience" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Extract locked career profile</span></figcaption></figure></li>
+            <li class="break"><span>Triage &amp; Ask</span></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-03-jobs.webp" width="1440" height="900" alt="Jobs feed displaying scored openings from Greenhouse and Cake with 89 percent match badges, salary ranges, and matched skill strengths" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Browse scored multi-board jobs</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-04-right-click-ask.webp" width="1440" height="900" alt="Right-clicking a job card on the left opens an anchored inline AI composer pre-filled with job ID 9106 and quick prompts" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Right-click card to ask AI</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-05-assistant-chat.webp" width="1440" height="900" alt="Floating AI assistant popover breaking down an 83 out of 100 fit score across Tech, Domain, and Threshold Fit with gap checks" loading="lazy" decoding="async"></div><figcaption><span class="n">07</span><span class="t">Inspect fit score in AI chat</span></figcaption></figure></li>
+            <li class="break"><span>Saved &amp; Prep</span></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-07-saved.webp" width="1440" height="900" alt="Saved jobs clustered into locked interview tracks with focus summaries and cached prep status" loading="lazy" decoding="async"></div><figcaption><span class="n">08</span><span class="t">Cluster saved roles by track</span></figcaption></figure></li>
+            <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-08-prep-bundle.webp" width="1440" height="900" alt="Cached interview prep bundle displaying Shared Strengths, Priority Skill Gaps, and Interview Topics served without extra Pro model calls" loading="lazy" decoding="async"></div><figcaption><span class="n">09</span><span class="t">Open cached interview prep</span></figcaption></figure></li>
+          </ol>
+        </div>
+        <div class="pager wrap no-js-hide"></div>
       </div>
     </div>
   </section>
 </main>
 
-<nav class="pager" aria-label="Features">
-  <div class="swatches"></div>
-  <p class="hint">Click or drag the phone to peel it off</p>
-</nav>
+<footer class="end wrap">
+  <section class="contact" aria-label="Contact" data-reveal>
+    <div>
+      <h2>Wang Yu Cyuan</h2>
+      <p>iOS engineer working with Swift, Flutter, and Dart.</p>
+    </div>
+    <a class="btn" href="https://www.linkedin.com/in/%E6%B7%AF%E9%8A%93-%E7%8E%8B-57a98b244" target="_blank" rel="noopener">Connect on LinkedIn <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
+  </section>
+  <p class="colophon mono"><span>YouCam Makeup · Side Project</span><a href="#top">Back to top <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V6M7.5 10.5L12 6L16.5 10.5"/></svg></a></p>
+</footer>
 
-<!-- Copied into each phone by the script. -->
-<template id="pause-button">
-  <button class="pause" type="button" aria-label="Pause video">
-    <svg class="icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-    <svg class="icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>
-  </button>
-</template>
-
-
-<p class="sr-only" aria-live="polite"></p>
-<div class="fx" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
+<dialog class="lightbox" aria-label="Screenshot preview">
+  <div class="lb-bar">
+    <div class="lb-meta"><span class="mono"></span><span class="lb-title"></span></div>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6L9 12L15 18"/></svg></button>
+      <button type="button" class="lb-btn lb-next" aria-label="Next screenshot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg></button>
+      <button type="button" class="lb-btn lb-close" aria-label="Close preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="lb-stage"><img src="assets/shots/home/duo-02-home-en-history-toast.webp" alt=""></div>
+  <p class="lb-hint mono">Esc to close · Arrow keys to browse</p>
+</dialog>
 
 <script>
+(() => {
   const root = document.documentElement;
-  const stage = document.querySelector('.stage');
-  const slides = [...stage.querySelectorAll('.slide')];
-  const hint = document.querySelector('.hint');
-  const live = document.querySelector('[aria-live]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const flat = matchMedia('(max-width: 900px)'); // Phone layout: plain video, pages slide instead of peel
-  const n = slides.length;
-
-  const EDGE = 6;          // White die-cut edge around each sticker, px
-  const REST = 74;         // How far the corner is pulled at rest, so the page shows it can be peeled
-  const REST_HOVER = 118;  // The same, while the mouse is over the phone
-
-  const shadeOf = s => s.style.getPropertyValue('--shade').trim();
-  const titleOf = s => s.querySelector('h2').textContent.trim();
-  const videoOf = s => s.querySelector('video');
-  const phoneOf = s => s.querySelector('.phone');
-  const lineOf = s => s.querySelector('.copy h2 .line');
-  const descOf = s => s.querySelector('.copy .copy-body');
-  const flapOf = s => s.querySelector('.flap');
-  const flapShadowOf = s => s.querySelector('.flap-shadow');
-  const tintOf = s => (s ? `color-mix(in oklab, ${shadeOf(s)} var(--tint), var(--base))` : 'var(--base)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = matchMedia('(min-width: 960px) and (min-height: 600px)');
   const clamp01 = v => Math.max(0, Math.min(1, v));
-  const unit = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
-  const rotate = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
-  const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const smooth = () => (reduce.matches ? 'auto' : 'smooth');
+  const TRI = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg>';
+  const ARROW = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
-  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Tap or drag the phone to peel it off';
+  let glideMode = false;
 
-  let current = -1;
-  let playing = !reduceMotion;
-  let busy = false;              // A page change or a drag is running.
-  let intro = !reduceMotion;     // The first-load animation is running.
+  // ——— Entrances ———
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('is-in');
+      seen.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+  document.querySelectorAll('[data-reveal], main .mask').forEach(el => seen.observe(el));
 
-  // Build each page: title mask, placeholder text, pause button, sticker with its flap, page dot.
-  const swatches = slides.map((s, i) => {
-    const h2 = s.querySelector('.copy h2');
-    h2.innerHTML = `<span class="line">${h2.innerHTML}</span>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll('[data-load]').forEach(el => el.classList.add('is-in'));
+    document.querySelectorAll('header [data-reveal], .lead [data-reveal]').forEach(el => el.classList.add('is-in'));
+  }));
 
-    const phone = phoneOf(s);
-    const v = videoOf(s);
-    // The video is see-through until its first frame loads, so the text is added only when the file fails.
-    const hide = () => {
-      v.hidden = true;
-      s.querySelector('.empty').textContent = 'Add a recording at ' + v.getAttribute('src');
+  // ——— Features ———
+  const features = [...document.querySelectorAll('.feature')].map(sec => {
+    const f = {
+      sec,
+      head: sec.querySelector('.head'),
+      num: sec.querySelector('.numeral').textContent.trim(),
+      numWrap: sec.querySelector('.numeral-wrap'),
+      title: sec.querySelector('h2').textContent.trim(),
+      track: sec.querySelector('.track'),
+      viewport: sec.querySelector('.viewport'),
+      strip: sec.querySelector('.strip'),
+      rail: sec.querySelector('.rail'),
+      pager: sec.querySelector('.pager'),
+      active: null,
+      selected: 0,
+      travel: 0,
+      len: 0,
+      isGlide: false,
+      targetP: 0,
+      smoothP: 0,
+      targetNumY: 0,
+      smoothNumY: 0,
+      visible: false,
+      loaded: false,
     };
-    if (v.error) hide();
-    else v.addEventListener('error', hide);
+    f.frames = [...f.strip.querySelectorAll('.frame')];
+    f.n = f.frames.length;
+    f.arrows = [...f.strip.querySelectorAll('.arrow')].map(el => {
+      let next = el.nextElementSibling;
+      while (next && !next.classList.contains('frame')) next = next.nextElementSibling;
+      return { el, to: f.frames.indexOf(next) };
+    });
 
-    phone.append(document.querySelector('#pause-button').content.cloneNode(true));
-    const sticker = document.createElement('div');
-    sticker.className = 'sticker';
-    phone.before(sticker);
-    sticker.append(phone);
-    sticker.insertAdjacentHTML('beforeend', '<div class="flap-shadow"><div class="flap"></div></div>');
+    // Left rail: chapter context, counter, progress hairline, sliding-pill step list.
+    f.rail.innerHTML =
+      `<p class="rail-title mono">${f.num} · ${f.title}</p>` +
+      `<p class="rail-count"><b>1</b><span class="mono">/ ${f.n}</span></p>` +
+      '<div class="rail-bar"><i></i></div>' +
+      '<ol class="steps"><li class="step-pill" aria-hidden="true"></li></ol>';
 
-    const nb = document.createElement('button');
-    nb.type = 'button';
-    nb.className = 'notes-btn';
-    nb.setAttribute('aria-pressed', 'false');
-    nb.setAttribute('aria-label', 'Show notes');
-    nb.innerHTML = '<svg class="i-notes" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h7.5"/></svg>' +
-      '<svg class="i-phone" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="1.5" width="9" height="15" rx="2.2"/></svg>';
-    nb.addEventListener('click', () => showNotes(s, !s.classList.contains('show-notes')));
-    s.querySelector('.copy').prepend(nb);
+    f.frames.forEach((fr, i) => {
+      const nEl = fr.querySelector('figcaption .n');
+      if (nEl) nEl.textContent = `${i + 1}.`;
+    });
 
-    s.setAttribute('role', 'group');
-    s.setAttribute('aria-roledescription', 'slide');
-    s.setAttribute('aria-label', `${i + 1} of ${n}`);
+    f.count = f.rail.querySelector('b');
+    f.bar = f.rail.querySelector('.rail-bar i');
+    f.pill = f.rail.querySelector('.step-pill');
+    const stepsEl = f.rail.querySelector('.steps');
 
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'swatch';
-    b.style.setProperty('--s', shadeOf(s));
-    b.setAttribute('aria-label', 'Show ' + titleOf(s));
-    b.addEventListener('click', () => go(i));
-    document.querySelector('.swatches').append(b);
-    return b;
+    f.steps = f.frames.map((fr, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = TRI + `<span>${fr.querySelector('.t').textContent}</span>`;
+      b.addEventListener('click', () => goStep(f, i));
+      li.append(b);
+      stepsEl.append(li);
+      return b;
+    });
+
+    // Mobile pager
+    f.pager.innerHTML =
+      `<button type="button" aria-label="Previous">${ARROW('M15 6L9 12L15 18')}</button>` +
+      `<button type="button" aria-label="Next">${ARROW('M9 6L15 12L9 18')}</button>` +
+      `<span class="count mono"></span>`;
+    const [prevB, nextB] = f.pager.querySelectorAll('button');
+    f.prevB = prevB;
+    f.nextB = nextB;
+    f.pagerCount = f.pager.querySelector('.count');
+    prevB.addEventListener('click', () => goStep(f, Math.max(0, (f.active ?? 0) - 1)));
+    nextB.addEventListener('click', () => goStep(f, Math.min(f.n - 1, (f.active ?? 0) + 1)));
+
+    f.viewport.addEventListener('scroll', () => {
+      if (!f.isGlide) {
+        f.selected = null;
+        wake();
+      }
+    }, { passive: true });
+
+    f.viewport.addEventListener('keydown', e => {
+      if (e.target !== f.viewport) return;
+      const cur = f.active ?? 0;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goStep(f, Math.min(f.n - 1, cur + 1)); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(f, Math.max(0, cur - 1)); }
+      else if (e.key === 'Home') { e.preventDefault(); goStep(f, 0); }
+      else if (e.key === 'End') { e.preventDefault(); goStep(f, f.n - 1); }
+    });
+
+    return f;
   });
 
-  // Posters: the first page's loads with the HTML. The others wait until the first recording can
-  // play to the end, so on a slow link it does not share the bandwidth. A page change shows its own at once.
-  const showPoster = s => { phoneOf(s).style.backgroundImage = `url("${videoOf(s).dataset.poster}")`; };
-  const showAllPosters = () => slides.forEach(showPoster);
-  showPoster(slides[0]);
-  videoOf(slides[0]).addEventListener('canplaythrough', showAllPosters, { once: true });
-  setTimeout(showAllPosters, 5000); // The browser may not load the recording at all, for example in Low Power Mode
-
-  // Run fn when v has played a few seconds without help. Before that, a second recording that loads
-  // and decodes makes the first one stutter.
-  function afterSteadyPlay(v, fn) {
-    if (v.hidden) { fn(); return; }
-    const check = () => {
-      if (v.currentTime < 3) return;
-      v.removeEventListener('timeupdate', check);
-      fn();
+  // ——— Object Removal: Press & Hold to Compare ———
+  document.querySelectorAll('.shot-compare').forEach(box => {
+    const btn = box.querySelector('.compare-btn');
+    if (!btn) return;
+    const setCompare = on => {
+      box.classList.toggle('is-comparing', on);
+      btn.textContent = on ? 'Mask (Before)' : 'Hold to compare';
     };
-    v.addEventListener('timeupdate', check);
-  }
+    btn.addEventListener('click', e => e.stopPropagation());
+    btn.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      btn.setPointerCapture?.(e.pointerId);
+      setCompare(true);
+    });
+    const end = e => { e.stopPropagation(); setCompare(false); };
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointercancel', end);
+    btn.addEventListener('lostpointercapture', () => setCompare(false));
+    btn.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); setCompare(true); }
+    });
+    btn.addEventListener('keyup', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); setCompare(false); }
+    });
+  });
 
-  // Phone layout: the notes take the recording's place, and the recording waits.
-  function showNotes(s, on) {
-    s.classList.toggle('show-notes', on);
-    const b = s.querySelector('.notes-btn');
-    b.setAttribute('aria-pressed', String(on));
-    b.setAttribute('aria-label', on ? 'Show recording' : 'Show notes');
-    const v = videoOf(s);
-    if (on) v.pause();
-    else if (playing && !v.hidden && s.classList.contains('is-active')) play(v);
-  }
+  // ——— iPhone Duo: Sliding-pill [ iPhone Duo | iPhone ] Device Switcher inside the showcase row ———
+  const duoSec = document.querySelector('#iphone-duo');
+  let syncDuoPill = () => {};
+  if (duoSec) {
+    const duoFeature = features.find(x => x.sec === duoSec);
+    const duoBar = document.createElement('div');
+    duoBar.className = 'duo-bar';
+    duoBar.innerHTML =
+      '<div class="duo-seg" role="group" aria-label="Device layout preview">' +
+        '<i class="seg-pill" aria-hidden="true"></i>' +
+        '<button type="button" class="duo-tab" data-mode="duo" aria-pressed="true">iPhone Duo</button>' +
+        '<button type="button" class="duo-tab" data-mode="phone" aria-pressed="false">iPhone</button>' +
+      '</div>' +
+      '<p class="duo-note mono">Unfolded dual-pane</p>';
+    duoFeature.rail.insertBefore(duoBar, duoFeature.rail.querySelector('.rail-count'));
 
-  // A browser can refuse to start a video, for example in Low Power Mode. Then the next tap or key starts it.
-  function play(v) {
-    v.play().catch(() => {
-      const retry = () => {
-        if (playing && v.paused && v === videoOf(slides[current])) v.play().catch(() => {});
-      };
-      addEventListener('pointerdown', retry, { once: true, capture: true });
-      addEventListener('keydown', retry, { once: true, capture: true });
+    const duoTabs = [...duoBar.querySelectorAll('.duo-tab')];
+    const segPill = duoBar.querySelector('.seg-pill');
+    const duoNote = duoBar.querySelector('.duo-note');
+    const duoFrames = [...duoSec.querySelectorAll('.frame.wide')];
+    let currentMode = 'duo';
+    let morphTimer = 0;
+
+    syncDuoPill = () => {
+      const activeTab = duoTabs.find(t => t.getAttribute('aria-pressed') === 'true') || duoTabs[0];
+      if (!segPill || !activeTab) return;
+      segPill.style.width = `${activeTab.offsetWidth}px`;
+      segPill.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
+    };
+
+    duoTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.mode;
+        if (mode === currentMode) return;
+        currentMode = mode;
+        clearTimeout(morphTimer);
+
+        duoTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+        syncDuoPill();
+        duoNote.textContent = mode === 'duo'
+          ? 'Unfolded dual-pane'
+          : 'Single-column iPhone';
+
+        const beforeTop = duoBar.getBoundingClientRect().top;
+
+        // If scrolled mid-strip while sticky, align track top = 0 (0px bar jump!) so the spring glides strip smoothly to frame 1 as it folds.
+        if (glideMode && duoFeature.isGlide) {
+          const trackTop = duoFeature.track.getBoundingClientRect().top;
+          if (trackTop < 0) {
+            scrollTo({ top: Math.max(0, Math.round(trackTop + scrollY)), behavior: 'instant' });
+          }
+        } else {
+          duoFeature.viewport.scrollTo({ left: 0, behavior: smooth() });
+        }
+
+        duoFrames.forEach(fr => fr.classList.toggle('is-phone', mode === 'phone'));
+        duoFeature.selected = 0;
+        duoFeature.targetP = 0;
+        wake();
+
+        const settleMs = reduce.matches ? 0 : 500;
+        morphTimer = setTimeout(() => {
+          const anchorTop = duoBar.getBoundingClientRect().top;
+          layout();
+          if (glideMode && duoFeature.isGlide) {
+            const trackTop = duoFeature.track.getBoundingClientRect().top;
+            if (trackTop < 0) {
+              scrollTo({ top: Math.max(0, Math.round(trackTop + scrollY)), behavior: 'instant' });
+            }
+          } else {
+            const delta = duoBar.getBoundingClientRect().top - anchorTop;
+            if (Math.abs(delta) > 1) {
+              scrollTo({ top: Math.max(0, Math.round(scrollY + delta)), behavior: 'instant' });
+            }
+          }
+          duoFeature.targetP = 0;
+          duoFeature.smoothP = 0;
+          wake(true);
+        }, settleMs);
+      });
     });
   }
 
-  // Call this only when the slide is visible: Safari pauses a muted video that starts while hidden.
-  function startVideo(s) {
-    const v = videoOf(s);
-    if (v.hidden) return;
-    v.currentTime = 0;
-    if (playing) play(v);
-  }
+  // ——— Jump menus: open on mouse hover (with short leave grace) or tap/click ———
+  const jumps = [...document.querySelectorAll('.jump')];
+  const jumpTimers = new WeakMap();
+  const clearJumpTimer = j => {
+    const t = jumpTimers.get(j);
+    if (t) { clearTimeout(t); jumpTimers.delete(j); }
+  };
+  const setJump = (j, open) => {
+    clearJumpTimer(j);
+    j.classList.toggle('is-open', open);
+    j.querySelector('.jump-toggle').setAttribute('aria-expanded', String(open));
+  };
+  jumps.forEach(j => {
+    j.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearJumpTimer(j);
+      jumps.forEach(other => { if (other !== j) setJump(other, false); });
+      setJump(j, true);
+    });
+    j.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse') return;
+      clearJumpTimer(j);
+      jumpTimers.set(j, setTimeout(() => setJump(j, false), 140));
+    });
+    j.querySelector('.jump-toggle').addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = !j.classList.contains('is-open');
+      jumps.forEach(other => setJump(other, false));
+      setJump(j, willOpen);
+    });
+    j.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setJump(j, false)));
+  });
+  document.addEventListener('click', e => {
+    jumps.forEach(j => { if (j.classList.contains('is-open') && !j.contains(e.target)) setJump(j, false); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') jumps.forEach(j => setJump(j, false));
+  });
 
-  // The page dots move as soon as a page change starts, not when its animation ends.
-  let markedDot = -1;
-  function markDot(i) {
-    if (i === markedDot) return;
-    markedDot = i;
-    swatches.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-  }
+  // ——— Lightbox: smooth zoom, scroll lock, touch swipe, spatial sync on close ———
+  const lb = document.querySelector('.lightbox');
+  const lbImg = lb.querySelector('.lb-stage img');
+  const lbKicker = lb.querySelector('.lb-meta .mono');
+  const lbTitle = lb.querySelector('.lb-title');
+  const lbPrev = lb.querySelector('.lb-prev');
+  const lbNext = lb.querySelector('.lb-next');
+  const lbClose = lb.querySelector('.lb-close');
+  const ZOOM_ICON = '<span class="zoom-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3H21V9M9 21H3V15M21 3L14 10M3 21L10 14"/></svg></span>';
+  let lbItems = [];
+  let lbIndex = 0;
+  let lbFeature = null;
 
-  // Text. The old title slides up out of its mask, then the new one rises in from below.
-  // The two are never on screen at the same time.
-
-  function clearCopy(s) {
-    for (const el of [lineOf(s), descOf(s)]) {
-      el.getAnimations().forEach(a => a.cancel());
-      el.style.transform = '';
-      el.style.opacity = '';
-    }
-  }
-
-  function hideCopy(s) {
-    clearCopy(s);
-    lineOf(s).style.transform = 'translateY(140%)';
-    descOf(s).style.opacity = '0';
-  }
-
-  function copyOut(s) {
-    if (reduceMotion) { hideCopy(s); return; }
-    lineOf(s).animate(
-      [{ transform: 'translateY(0)' }, { transform: 'translateY(-140%)' }],
-      { duration: 340, easing: 'cubic-bezier(.55, 0, .7, .2)', fill: 'forwards' }
-    );
-    descOf(s).animate(
-      [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }],
-      { duration: 240, easing: 'ease-in', fill: 'forwards' }
-    );
-  }
-
-  function copyIn(s, delay) {
-    const line = lineOf(s);
-    const desc = descOf(s);
-    line.style.transform = '';
-    desc.style.opacity = '';
-    if (reduceMotion) return;
-    // fill: backwards holds the start pose during the delay; after the end the text is in its normal place.
-    line.animate(
-      [{ transform: 'translateY(140%)' }, { transform: 'translateY(0)' }],
-      { duration: 680, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
-    );
-    desc.animate(
-      [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 520, delay: delay + 160, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
-    );
-  }
-
-  // Peel geometry. Coordinates are px in the phone's box, with the origin at its top-left.
-  // A sticker corner is pulled by the vector `pull`. The fold is the line halfway between the
-  // corner and where it is pulled to, at right angles to the pull. The part of the sticker on
-  // the corner's side of the fold flips over that line and shows its paper back.
-
-  const sizeOf = s => [phoneOf(s).offsetWidth, phoneOf(s).offsetHeight];
-  const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-
-  function restCorner(s) {
-    const [w, h] = sizeOf(s);
-    return [w + EDGE, h + EDGE];
-  }
-
-  // Unit vector from a corner towards the middle of the sticker
-  function inward(s, c) {
-    const [w, h] = sizeOf(s);
-    return unit([w / 2 - c[0], h / 2 - c[1]]);
-  }
-
-  // How far the corner must travel along u until no part of the sticker stays down
-  function fullPull(s, c, u) {
-    const [w, h] = sizeOf(s);
-    let need = 0;
-    for (const x of box(-EDGE, -EDGE, w + EDGE, h + EDGE)) {
-      need = Math.max(need, 2 * ((x[0] - c[0]) * u[0] + (x[1] - c[1]) * u[1]));
-    }
-    return need + 80;
-  }
-
-  // Cut a polygon with the fold line (Sutherland–Hodgman). `peeled` keeps the corner's side.
-  function cutAtFold(pts, m, nrm, peeled) {
-    const side = q => ((q[0] - m[0]) * nrm[0] + (q[1] - m[1]) * nrm[1]) * (peeled ? -1 : 1);
-    const out = [];
-    pts.forEach((a, i) => {
-      const b = pts[(i + 1) % pts.length];
-      const sa = side(a);
-      const sb = side(b);
-      if (sa <= 0) out.push(a);
-      if ((sa < 0 && sb > 0) || (sa > 0 && sb < 0)) {
-        const k = sa / (sa - sb);
-        out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+  function preloadAdjacent() {
+    [lbIndex - 1, lbIndex + 1].forEach(k => {
+      if (k >= 0 && k < lbItems.length) {
+        const img = new Image();
+        img.src = lbItems[k].src;
+        img.decode?.().catch(() => {});
       }
     });
-    return out;
   }
 
-  function polygon(pts, dx = 0) {
-    if (!pts.length) return 'polygon(0 0, 0 0, 0 0)';
-    return `polygon(${pts.map(([x, y]) => `${(x + dx).toFixed(1)}px ${(y + dx).toFixed(1)}px`).join(', ')})`;
+  function renderLightbox() {
+    const item = lbItems[lbIndex];
+    if (!item) return;
+    lbImg.classList.remove('is-zoomed');
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbKicker.textContent = item.kicker;
+    lbTitle.textContent = item.title;
+    const multi = lbItems.length > 1;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    lbPrev.disabled = lbIndex <= 0;
+    lbNext.disabled = lbIndex >= lbItems.length - 1;
+    preloadAdjacent();
   }
 
-  function clearPeel(s) {
-    phoneOf(s).style.clipPath = '';
-    flapOf(s).style.visibility = 'hidden';
-    flapShadowOf(s).style.opacity = '';
+  function openLightbox(items, idx, featureRef) {
+    lbItems = items;
+    lbIndex = idx;
+    lbFeature = featureRef || null;
+    renderLightbox();
+    root.classList.add('lb-lock');
+    if (!lb.open) lb.showModal();
+    requestAnimationFrame(() => lb.classList.add('is-shown'));
   }
 
-  // fade: 0..1, how far the flap has faded out as the sticker leaves.
-  function peel(s, c, pull, fade = 0) {
-    const len = Math.hypot(pull[0], pull[1]);
-    if (len < 0.5) { clearPeel(s); return; }
-    const [w, h] = sizeOf(s);
-    const nrm = [-pull[0] / len, -pull[1] / len];          // Points from the fold back to the corner
-    const m = [c[0] + pull[0] / 2, c[1] + pull[1] / 2];    // A point on the fold
-
-    // Front: what stays stuck down. The margin keeps the white edge and the shadow.
-    const margin = EDGE + 34;
-    phoneOf(s).style.clipPath = polygon(cutAtFold(box(-margin, -margin, w + margin, h + margin), m, nrm, false));
-
-    // Flap: the lifted part, mirrored across the fold.
-    // Mirror: x' = A x + k nrm, with A = I - 2 nrm nrmᵀ and k = 2 (m · nrm).
-    const flap = flapOf(s);
-    const a = 1 - 2 * nrm[0] * nrm[0];
-    const b = -2 * nrm[0] * nrm[1];
-    const d = 1 - 2 * nrm[1] * nrm[1];
-    const k = 2 * (m[0] * nrm[0] + m[1] * nrm[1]);
-    const o = -EDGE; // The flap box starts EDGE px above and to the left of the phone box.
-    const e = a * o + b * o + k * nrm[0] - o;
-    const f = b * o + d * o + k * nrm[1] - o;
-    flap.style.transform = `matrix(${a}, ${b}, ${b}, ${d}, ${e}, ${f})`;
-    flap.style.clipPath = polygon(cutAtFold(box(-EDGE, -EDGE, w + EDGE, h + EDGE), m, nrm, true), EDGE);
-
-    // Paper shading: bright along the fold, darker towards the lifted corner.
-    const W = w + 2 * EDGE;
-    const H = h + 2 * EDGE;
-    const angle = Math.atan2(nrm[0], -nrm[1]);
-    const L = Math.abs(W * Math.sin(angle)) + Math.abs(H * Math.cos(angle));
-    const at = ((m[0] - o - W / 2) * nrm[0] + (m[1] - o - H / 2) * nrm[1]) / L + 0.5;
-    const pc = v => (v * 100).toFixed(2) + '%';
-    flap.style.background = `linear-gradient(${angle}rad, #cfc8cc ${pc(at)}, #fdfcfc ${pc(at + 0.035)}, #f1edef ${pc(at + 0.25)}, #ddd6da ${pc(at + 0.6)})`;
-    flap.style.visibility = 'visible';
-
-    // A small curl casts a short, tight shadow. A big one casts a longer, softer shadow.
-    const lifted = Math.min(1, len / 320);
-    flapShadowOf(s).style.filter =
-      `drop-shadow(0 ${(2 + 10 * lifted).toFixed(1)}px ${(3 + 12 * lifted).toFixed(1)}px rgb(0 0 0 / ${(0.14 + 0.1 * lifted).toFixed(3)}))`;
-    flapShadowOf(s).style.opacity = 1 - fade;
+  function closeLightbox() {
+    if (!lb.open) return;
+    lb.classList.remove('is-shown');
+    lbImg.classList.remove('is-zoomed');
+    if (lbFeature) goStep(lbFeature, lbIndex);
+    setTimeout(() => {
+      if (lb.open) lb.close();
+      root.classList.remove('lb-lock');
+    }, reduce.matches ? 0 : 200);
   }
 
-  // At rest the current sticker's corner floats a little, like paper in a light breeze.
-  // Three slow waves of different lengths move the lift and the angle, so the motion never repeats exactly.
-
-  let restPull = [0, 0];   // The current rest pull, so a peel starts exactly from it
-  let restSince = 0;
-  let hoverLift = 0;       // 0..1, eases towards hoverTarget
-  let hoverTarget = 0;
-  let restFrame = 0;
-  let growSince = -Infinity; // After the landing, the corner curls up from flat.
-
-  function restLoop(now) {
-    restFrame = 0;
-    if (current < 0 || busy) return;
-    if (flat.matches) { clearPeel(slides[current]); return; }
-    hoverLift = reduceMotion ? hoverTarget : hoverLift + (hoverTarget - hoverLift) * 0.12;
-    const s = slides[current];
-    const c = restCorner(s);
-    const t = now / 1000;
-    const breeze = reduceMotion ? 0 : Math.min(1, (now - restSince) / 1200) * (1 - 0.6 * hoverLift);
-    const grow = easeOut(clamp01((now - growSince) / 700));
-    const lift = grow * (REST + (REST_HOVER - REST) * hoverLift +
-      breeze * (9 * Math.sin(t * 2.1) + 5 * Math.sin(t * 3.7 + 1.3) + 3 * Math.sin(t * 6.1 + 0.4)));
-    const turn = breeze * (0.07 * Math.sin(t * 1.3 + 0.7) + 0.04 * Math.sin(t * 2.9));
-    const u = rotate(inward(s, c), turn);
-    restPull = [u[0] * lift, u[1] * lift];
-    peel(s, c, restPull);
-    if (!reduceMotion || Math.abs(hoverTarget - hoverLift) > 0.002) restFrame = requestAnimationFrame(restLoop);
-  }
-
-  function wakeRest() {
-    if (!restFrame) restFrame = requestAnimationFrame(restLoop);
-  }
-
-  function setActive(i) {
-    current = i;
-    slides.forEach((s, k) => {
-      const on = k === i;
-      s.classList.toggle('is-active', on);
-      s.inert = !on;
-      s.setAttribute('aria-hidden', String(!on));
-      clearPeel(s);
-      if (s.classList.contains('show-notes')) showNotes(s, false);
-      if (!on) videoOf(s).pause();
-    });
-    // If anything stopped the recording during the page change, it plays again here.
-    const v = videoOf(slides[i]);
-    if (playing && v.paused && !v.hidden) play(v);
-    markDot(i);
-    // Load the next recording once this one plays steadily, so it plays at once when the page turns,
-    // and the two do not share the bandwidth or the decoder.
-    const next = videoOf(slides[(i + 1) % n]);
-    afterSteadyPlay(v, () => { next.preload = 'auto'; });
-    root.style.setProperty('--shade', shadeOf(slides[i]));
-    stage.style.background = tintOf(slides[i]);
-    restSince = performance.now();
-    cancelAnimationFrame(restFrame);
-    restLoop(restSince);
-  }
-
-  // Page change. "Next" peels the top sticker off and shows the next page below it.
-  // "Previous" lays the previous sticker back down on top. progress: 0 = the top sticker lies
-  // flat (with its rest lift), 1 = it is fully peeled off.
-
-  let move = null; // { top, under, corner, u, from, full }
-  let progress = 0;
-
-  // pull0: where the corner already is (the rest pull), so the peel starts without a jump.
-  function begin(top, under, corner, pull0) {
-    busy = true;
-    showPoster(top);
-    if (under) showPoster(under);
-    cancelAnimationFrame(restFrame);
-    restFrame = 0;
-    const rc = restCorner(top);
-    const atRest = corner[0] === rc[0] && corner[1] === rc[1];
-    const u = pull0 ? unit(pull0) : inward(top, corner);
-    const from = pull0 ? Math.hypot(pull0[0], pull0[1]) : atRest ? REST : 0;
-    move = { top, under, corner, u, from, full: fullPull(top, corner, u) };
-    top.classList.add('is-top');
-    if (under) {
-      // The sticker below already has its corner lifted, so nothing jumps when it comes to rest.
-      under.classList.add('is-under');
-      const c = restCorner(under);
-      const v = inward(under, c);
-      peel(under, c, [v[0] * REST, v[1] * REST]);
-    }
-  }
-
-  // pull: the exact corner pull while dragging. Without it, the corner moves along a gentle arc.
-  function render(p, pull) {
-    progress = p;
-    const { top, under, corner, u, from, full } = move;
-    if (!pull) {
-      const dist = from + (full - from) * p;
-      const v = rotate(u, 0.16 * Math.sin(Math.PI * p));
-      pull = [v[0] * dist, v[1] * dist];
-    }
-    peel(top, corner, pull, clamp01((p - 0.7) / 0.3));
-    stage.style.background = `color-mix(in oklab, ${tintOf(top)} ${((1 - p) * 100).toFixed(2)}%, ${tintOf(under)})`;
-  }
-
-  function end(active) {
-    for (const s of [move.top, move.under]) if (s) s.classList.remove('is-top', 'is-under');
-    move = null;
-    busy = false;
-    hoverLift = 0;
-    setActive(slides.indexOf(active));
-    slides.forEach(s => { if (s !== active) clearCopy(s); });
-    live.textContent = `${titleOf(active)}, ${current + 1} of ${n}`;
-    if (intro) intro = false;
-    else hint.classList.add('is-gone');
-  }
-
-  function animateTo(target, ms, ease, done) {
-    if (reduceMotion) ms = 0;
-    const from = progress;
-    const t0 = performance.now();
-    (function step(now) {
-      const t = ms ? Math.min(1, (now - t0) / ms) : 1;
-      render(from + (target - from) * ease(t));
-      if (t < 1) requestAnimationFrame(step);
-      else done();
-    })(t0);
-  }
-
-  // Phone layout: the page slides sideways. The finger drives it, or it runs on its own.
-  let slideMove = null; // { here, target, dir, offset }
-
-  function slideStart(dir, i) {
-    busy = true;
-    const here = slides[current];
-    const target = slides[i];
-    here.classList.add('is-top');
-    target.classList.add('is-under');
-    clearCopy(target);
-    startVideo(target);
-    slideMove = { here, target, dir, offset: 0 };
-  }
-
-  function slideRender(offset) {
-    const { here, target, dir } = slideMove;
-    const w = stage.clientWidth;
-    slideMove.offset = offset;
-    here.style.transform = `translateX(${offset}px)`;
-    target.style.transform = `translateX(${offset + dir * w}px)`;
-    const p = clamp01(Math.abs(offset) / w);
-    stage.style.background = `color-mix(in oklab, ${tintOf(here)} ${((1 - p) * 100).toFixed(2)}%, ${tintOf(target)})`;
-    markDot(p > 0.5 ? slides.indexOf(target) : current);
-  }
-
-  function slideFinish(commit, ms) {
-    const { here, target, dir } = slideMove;
-    const from = slideMove.offset;
-    const to = commit ? -dir * stage.clientWidth : 0;
-    if (reduceMotion) ms = 0;
-    const t0 = performance.now();
-    (function frame(now) {
-      const t = ms ? Math.min(1, (now - t0) / ms) : 1;
-      slideRender(from + (to - from) * easeOut(t));
-      if (t < 1) { requestAnimationFrame(frame); return; }
-      for (const s of [here, target]) { s.classList.remove('is-top', 'is-under'); s.style.transform = ''; }
-      slideMove = null;
-      busy = false;
-      const active = commit ? target : here;
-      setActive(slides.indexOf(active));
-      if (commit) {
-        live.textContent = `${titleOf(active)}, ${current + 1} of ${n}`;
-        hint.classList.add('is-gone');
-      }
-    })(t0);
-  }
-
-  function go(i, d) {
-    if (busy || i === current || current < 0) return;
-    d = d || (i > current ? 1 : -1);
-    if (flat.matches) {
-      slideStart(d, i);
-      slideRender(0);
-      slideFinish(true, 420);
-      return;
-    }
-    const here = slides[current];
-    const target = slides[i];
-    markDot(i);
-    hideCopy(target);
-    copyOut(here);
-    copyIn(target, 320);
-    if (d > 0) {
-      begin(here, target, restCorner(here), restPull);
-      render(0);
-      animateTo(1, 900, easeInOut, () => end(target));
-    } else {
-      begin(target, here, restCorner(target));
-      render(1);
-      animateTo(0, 900, easeInOut, () => end(target));
-    }
-    startVideo(target); // After begin(), which makes the target visible
-  }
-  const next = () => go((current + 1) % n, 1);
-  const prev = () => go((current - 1 + n) % n, -1);
-
-  // Click or tap the phone: it peels off. Drag it: the corner nearest to where the drag starts
-  // follows the pointer, and letting go far enough peels it off.
-
-  let drag = null;
-
-  stage.addEventListener('pointerdown', e => {
-    if (busy || e.button !== 0 || n < 2 || current < 0) return;
-    if (e.target.closest('.pause, .notes-btn, a')) return;
-    // The mouse peels only the sticker. A finger can swipe anywhere on the page.
-    const onSticker = !!e.target.closest('.slide.is-active .sticker');
-    if (!onSticker && e.pointerType !== 'touch' && !flat.matches) return;
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch', started: false, onSticker, lastX: e.clientX, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, lt: performance.now() };
+  lb.addEventListener('cancel', e => { e.preventDefault(); closeLightbox(); });
+  lbPrev.addEventListener('click', () => { if (lbIndex > 0) { lbIndex--; renderLightbox(); } });
+  lbNext.addEventListener('click', () => { if (lbIndex < lbItems.length - 1) { lbIndex++; renderLightbox(); } });
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) closeLightbox(); });
+  lbImg.addEventListener('dblclick', () => lbImg.classList.toggle('is-zoomed'));
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' && lbIndex > 0) { e.preventDefault(); lbIndex--; renderLightbox(); }
+    if (e.key === 'ArrowRight' && lbIndex < lbItems.length - 1) { e.preventDefault(); lbIndex++; renderLightbox(); }
   });
 
-  stage.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
-    const dy = e.clientY - drag.y;
-    drag.lastX = e.clientX;
-    if (flat.matches) {
-      if (!drag.started) {
-        if (Math.hypot(dx, dy) < 8) return;
-        if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // Vertical: the notes scroll
-        drag.started = true;
-        drag.flat = true;
-        stage.setPointerCapture(e.pointerId);
-        const dir = dx < 0 ? 1 : -1;
-        slideStart(dir, (current + dir + n) % n);
-      }
-      const now = performance.now();
-      drag.vx = (e.clientX - drag.lx) / Math.max(1, now - drag.lt);
-      drag.lx = e.clientX;
-      drag.lt = now;
-      // The page follows the finger, but not past its starting place in the other direction.
-      slideRender(slideMove.dir > 0 ? Math.min(dx, 0) : Math.max(dx, 0));
-      return;
+  let tx = 0, ty = 0;
+  lb.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && lbIndex < lbItems.length - 1) { lbIndex++; renderLightbox(); }
+      else if (dx > 0 && lbIndex > 0) { lbIndex--; renderLightbox(); }
+    } else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+      closeLightbox();
     }
-    if (drag.swipe) return;
-    if (!drag.started) {
-      if (Math.hypot(dx, dy) < 8) return;
-      if (!drag.onSticker && Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // Vertical: the notes scroll
-      // A finger swiping right, or swiping while the notes cover the sticker, pages on release.
-      if (drag.touch && Math.abs(dx) >= Math.abs(dy) && (dx > 0 || slides[current].classList.contains('show-notes'))) {
-        drag.started = true; drag.swipe = true; return;
-      }
-      drag.started = true;
-      stage.setPointerCapture(e.pointerId);
-      stage.classList.add('is-dragging');
-      const top = slides[current];
-      const r = phoneOf(top).getBoundingClientRect();
-      const [w, h] = sizeOf(top);
-      // A swipe that starts off the sticker lifts its resting corner, so the peel follows the finger.
-      const corner = drag.onSticker
-        ? [drag.x - r.left < w / 2 ? -EDGE : w + EDGE, drag.y - r.top < h / 2 ? -EDGE : h + EDGE]
-        : restCorner(top);
-      const rc = restCorner(top);
-      const atRest = corner[0] === rc[0] && corner[1] === rc[1];
-      drag.base = atRest ? restPull.slice() : [0, 0];
-      begin(top, slides[(current + 1) % n], corner, atRest ? restPull : null);
-      hideCopy(move.under);
-      startVideo(move.under);
-    }
-    const now = performance.now();
-    const dt = Math.max(1, now - drag.lt);
-    drag.vx = (e.clientX - drag.lx) / dt;
-    drag.vy = (e.clientY - drag.ly) / dt;
-    drag.lx = e.clientX;
-    drag.ly = e.clientY;
-    drag.lt = now;
-
-    // Only a pull in over the sticker peels it. A pull away from it leaves it flat.
-    const toward = inward(move.top, move.corner);
-    let pull = [drag.base[0] + dx, drag.base[1] + dy];
-    if (pull[0] * toward[0] + pull[1] * toward[1] < 1) pull = [toward[0], toward[1]];
-    const len = Math.hypot(pull[0], pull[1]);
-    move.u = unit(pull);
-    move.full = fullPull(move.top, move.corner, move.u);
-    render(clamp01((len - move.from) / (move.full - move.from)), pull);
-    markDot(progress > 0.35 ? slides.indexOf(move.under) : current);
-  });
-
-  function endDrag(e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = drag;
-    drag = null;
-    stage.classList.remove('is-dragging');
-    if (d.flat) {
-      if (!slideMove) return;
-      const fast = Math.abs(d.vx) > 0.4 && Math.sign(d.vx) === -slideMove.dir;
-      slideFinish(Math.abs(slideMove.offset) > stage.clientWidth * 0.25 || fast, 300);
-      return;
-    }
-    if (d.swipe) {
-      const dx = d.lastX - d.x; // The browser may cancel the pointer; the last move still counts
-      if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
-      return;
-    }
-    if (!d.started) {
-      if (!d.onSticker || flat.matches) return;
-      if (e.type === 'pointerup') next(); // A click or tap
-      return;
-    }
-    const fling = d.vx * move.u[0] + d.vy * move.u[1] > 0.6 || (d.touch && d.lastX - d.x < -60); // px per ms along the pull, or a clear swipe left
-    const { top, under } = move;
-    if (progress > 0.35 || fling) {
-      markDot(slides.indexOf(under));
-      copyOut(top);
-      copyIn(under, 220);
-      animateTo(1, 650, easeOut, () => end(under));
-    } else {
-      markDot(current);
-      animateTo(0, 450, easeOut, () => end(top));
-    }
-  }
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
-
-  // Keys and trackpad
-
-  addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') next();
-    else if (e.key === 'ArrowLeft') prev();
-  });
-
-  // One page per wheel gesture. Wait for the trackpad momentum to stop before the next one.
-  let wheelArmed = true;
-  let wheelQuiet = 0;
-  addEventListener('wheel', e => {
-    clearTimeout(wheelQuiet);
-    wheelQuiet = setTimeout(() => { wheelArmed = true; }, 220);
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (!wheelArmed || Math.abs(d) < 10) return;
-    wheelArmed = false;
-    d > 0 ? next() : prev();
   }, { passive: true });
 
-  addEventListener('resize', wakeRest);
-
-  // Video playback
-
-  const pauseButtons = [...document.querySelectorAll('.phone .pause')];
-
-  function setPlaying(on) {
-    playing = on;
-    pauseButtons.forEach(b => {
-      b.classList.toggle('is-paused', !on);
-      b.setAttribute('aria-label', on ? 'Pause video' : 'Play video');
+  function wireShot(shot, label, getGroup) {
+    shot.insertAdjacentHTML('beforeend', ZOOM_ICON);
+    shot.tabIndex = 0;
+    shot.setAttribute('role', 'button');
+    shot.setAttribute('aria-label', label);
+    const open = () => { const { items, idx, feature } = getGroup(); openLightbox(items, idx, feature); };
+    shot.addEventListener('click', open);
+    shot.addEventListener('keydown', e => {
+      if (e.target !== shot) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
     });
-    if (current < 0) return;
-    const v = videoOf(slides[current]);
-    if (on && !v.hidden) play(v);
-    else v.pause();
   }
-  pauseButtons.forEach(b => b.addEventListener('click', () => setPlaying(!playing)));
 
-  document.addEventListener('visibilitychange', () => {
-    if (current < 0) return;
-    const v = videoOf(slides[current]);
-    if (document.hidden) v.pause();
-    else if (playing && !v.hidden) play(v);
+  const leadShots = [...document.querySelectorAll('.lead .shot')];
+  const leadItems = leadShots.map(s => {
+    const img = s.querySelector('img');
+    return { src: img.src, alt: img.alt, kicker: 'App Store', title: img.alt };
+  });
+  leadShots.forEach((s, i) => wireShot(s, `Enlarge ${leadItems[i].kicker} screenshot`, () => ({ items: leadItems, idx: i })));
+
+  features.forEach(f => {
+    f.frames.forEach((fr, i) => {
+      const cap = fr.querySelector('.t').textContent;
+      wireShot(fr.querySelector('.shot'), `Enlarge ${f.title}: ${cap}`, () => {
+        const items = f.frames.map((x, k) => {
+          const img = x.querySelector(x.classList.contains('is-phone') ? '.img-phone' : 'img');
+          return { src: img.src, alt: img.alt, kicker: `${f.num} · ${f.title} · ${k + 1} / ${f.n}`, title: x.querySelector('.t').textContent };
+        });
+        return { items, idx: i, feature: f };
+      });
+    });
   });
 
-  // Pointer effects
-
-  const fx = document.querySelector('.fx');
-  const cursor = document.querySelector('.cursor');
-
-  function ripple(x, y, size, ms, opacity) {
-    const r = document.createElement('span');
-    r.className = 'ripple';
-    r.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px`;
-    fx.append(r);
-    r.animate(
-      [{ transform: 'scale(.2)', opacity }, { transform: 'scale(1)', opacity: 0 }],
-      { duration: ms, easing: 'cubic-bezier(.2, .7, .3, 1)' }
-    ).onfinish = () => r.remove();
-  }
-
-  // The sticker corner lifts further while the mouse is over the phone.
-  addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const over = e.target.closest('.slide.is-active .sticker') ? 1 : 0;
-    if (over !== hoverTarget) {
-      hoverTarget = over;
-      if (!busy) wakeRest();
-    }
-  });
-
-  if (!reduceMotion) {
-    // Click or tap: two rings, like a drop on water.
-    addEventListener('pointerdown', e => {
-      ripple(e.clientX, e.clientY, 170, 750, .9);
-      setTimeout(() => ripple(e.clientX, e.clientY, 90, 600, .6), 90);
-      cursor.classList.add('is-down');
-    });
-    addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-
-    if (matchMedia('(pointer: fine)').matches) {
-      // The ring trails the mouse with a little lag and grows over things you can click.
-      let tx = 0, ty = 0, cx = 0, cy = 0, lastX = null, lastY = null, travel = 0, frame = 0;
-      const follow = () => {
-        cx += (tx - cx) * 0.22;
-        cy += (ty - cy) * 0.22;
-        cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-        frame = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(follow) : 0;
-      };
-      addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        tx = e.clientX;
-        ty = e.clientY;
-        if (lastX === null) { cx = lastX = tx; cy = lastY = ty; }
-        cursor.classList.add('is-on');
-        cursor.classList.toggle('is-over', !!e.target.closest('a, button, .slide.is-active .sticker'));
-        // A small ripple every 90 px of travel.
-        travel += Math.hypot(tx - lastX, ty - lastY);
-        lastX = tx;
-        lastY = ty;
-        if (travel > 90) { travel = 0; ripple(tx, ty, 56, 800, .4); }
-        if (!frame) frame = requestAnimationFrame(follow);
-      });
-      document.documentElement.addEventListener('mouseleave', () => {
-        cursor.classList.remove('is-on');
-        hoverTarget = 0;
-        if (!busy) wakeRest();
-      });
-    }
-  }
-
-  // First load: the stickers are slapped down one at a time into a stack, so the visitor sees
-  // how many features there are. The first feature lands last, on top. The stack lines up,
-  // then the top corner curls up and the title rises in.
-
-  function tween(ms, delay, fn) {
-    const t0 = performance.now() + delay;
-    (function step(now) {
-      const t = clamp01((now - t0) / ms);
-      if (now >= t0) fn(t);
-      if (t < 1) requestAnimationFrame(step);
-    })(performance.now());
-  }
-
-  setPlaying(playing);
-  if (reduceMotion || flat.matches) {
-    intro = false;
-    setActive(0);
-    startVideo(slides[0]);
-  } else {
-    busy = true;
-    const first = slides[0];
-    const order = slides.slice().reverse(); // The last feature lands first, at the bottom.
-    const tilts = [-6, 4, -3, 5, -4, 3];
-    const DROP = 640;
-    const GAP = 170;
-    const START = 250;
-    const impact = k => START + k * GAP + DROP * 0.6;
-
-    markDot(0);
-    root.style.setProperty('--shade', shadeOf(first));
-    stage.style.background = 'var(--base)';
-
-    order.forEach((s, k) => {
-      const tilt = s === first ? 0 : tilts[k % tilts.length];
-      const sticker = s.querySelector('.sticker');
-      s.classList.add(s === first ? 'is-top' : 'is-under');
-      s.style.zIndex = k + 1;
-      hideCopy(s);
-      sticker.style.transform = `rotate(${tilt}deg)`;
-      // No moving shadow on the first sticker: its recording plays as it drops, and a filter
-      // around a playing video makes the browser redraw both on every frame.
-      const shadow = s === first ? () => ({}) : f => ({ filter: `drop-shadow(${f})` });
-      sticker.animate([
-        { transform: `translateY(-48px) rotate(${tilt * 2.5}deg) scale(1.28)`, opacity: 0, ...shadow('0 36px 28px rgb(0 0 0 / .28)') },
-        { opacity: 1, offset: 0.18 }, // Opaque early, so a falling sticker never looks see-through
-        { transform: `rotate(${tilt}deg) scale(.97)`, opacity: 1, ...shadow('0 3px 5px rgb(0 0 0 / .12)'), offset: 0.6 },
-        { transform: `rotate(${tilt}deg) scale(1.012)`, offset: 0.8 },
-        { transform: `rotate(${tilt}deg) scale(1)`, opacity: 1, ...shadow('0 0 0 rgb(0 0 0 / 0)') }
-      ], { duration: DROP, delay: START + k * GAP, easing: 'cubic-bezier(.3, .6, .3, 1)', fill: 'backwards' });
-    });
-    startVideo(first); // After the loop, which makes the first slide visible
-
-    // The page takes the first feature's shade as its sticker lands.
-    const landed = impact(n - 1);
-    tween(500, landed - 80, t => {
-      stage.style.background = `color-mix(in oklab, var(--base) ${((1 - easeOut(t)) * 100).toFixed(2)}%, ${tintOf(first)})`;
-    });
-    copyIn(first, landed + 120);
-
-    // The stickers below straighten up under the top one.
-    const settle = START + (n - 1) * GAP + DROP + 60;
-    order.forEach((s, k) => {
-      if (s === first) return;
-      const tilt = tilts[k % tilts.length];
-      s.querySelector('.sticker').animate(
-        [{ transform: `rotate(${tilt}deg)` }, { transform: 'rotate(0deg)' }],
-        { duration: 420, delay: settle, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' }
-      );
-    });
-
-    setTimeout(() => {
-      for (const s of slides) {
-        const sticker = s.querySelector('.sticker');
-        sticker.getAnimations().forEach(a => a.cancel());
-        sticker.style.transform = '';
-        s.style.zIndex = '';
-        s.classList.remove('is-top', 'is-under');
-        if (s !== first) clearCopy(s);
+  // ——— Eager image prefetch before each strip enters view ———
+  const nearIO = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const f = features.find(x => x.track === e.target);
+      f.visible = e.isIntersecting;
+      if (e.isIntersecting && !f.loaded) {
+        f.loaded = true;
+        f.strip.querySelectorAll('img').forEach(img => { img.loading = 'eager'; img.decode?.().catch(() => {}); });
       }
-      busy = false;
-      intro = false;
-      growSince = performance.now();
-      setActive(0);
-    }, settle + 440);
+    }
+    wake();
+  }, { rootMargin: '120% 0px 120% 0px' });
+  features.forEach(f => nearIO.observe(f.track));
+
+  // ——— Step state & sliding pill ———
+  const lefts = f => f.frames.map(fr => fr.offsetLeft);
+
+  function flatStep(f) {
+    const v = f.viewport;
+    const max = v.scrollWidth - v.clientWidth;
+    if (max <= 2) return f.selected ?? 0;
+    if (v.scrollLeft <= 1) return 0;
+    if (v.scrollLeft >= max - 1) return f.n - 1;
+    return Math.min(f.n - 1, Math.round((v.scrollLeft / max) * (f.n - 1)));
   }
+
+  function moveStepPill(f, idx) {
+    if (!f.pill) return;
+    if (idx < 0 || !f.steps[idx]) {
+      f.pill.style.opacity = '0';
+      return;
+    }
+    const b = f.steps[idx];
+    f.pill.style.opacity = '1';
+    f.pill.style.height = `${b.offsetHeight}px`;
+    f.pill.style.transform = `translate3d(0, ${b.offsetTop}px, 0)`;
+  }
+
+  function setActive(f, i) {
+    if (f.active === i) return;
+    f.active = i;
+    const on = i ?? -1;
+    f.frames.forEach((fr, k) => fr.classList.toggle('is-on', k === on));
+    f.arrows.forEach(a => {
+      a.el.classList.toggle('is-drawn', on >= 0 && a.to <= on);
+      a.el.classList.toggle('is-hot', a.to === on);
+    });
+    f.steps.forEach((b, k) => {
+      if (k === on) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    moveStepPill(f, on);
+    const k = Math.max(0, on);
+    f.count.textContent = String(k + 1);
+    f.pagerCount.textContent = `${k + 1} / ${f.n}`;
+    f.prevB.disabled = k === 0;
+    f.nextB.disabled = k === f.n - 1;
+  }
+
+  function goStep(f, i) {
+    f.selected = i;
+    if (glideMode && f.isGlide) {
+      const top = f.track.getBoundingClientRect().top + scrollY;
+      const frac = f.n > 1 ? i / (f.n - 1) : 0;
+      scrollTo({ top: Math.round(top + frac * f.len), behavior: smooth() });
+    } else if (glideMode && !f.isGlide) {
+      setActive(f, i);
+      const p = f.n > 1 ? i / (f.n - 1) : 1;
+      f.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    } else {
+      setActive(f, i);
+      const v = f.viewport;
+      const max = Math.max(0, v.scrollWidth - v.clientWidth);
+      const target = max > 2 ? Math.min(max, f.L[i] - f.L[0]) : 0;
+      v.scrollTo({ left: target, behavior: smooth() });
+    }
+  }
+
+  // ——— Layout ———
+  function layout() {
+    glideMode = wide.matches && !reduce.matches;
+    root.classList.toggle('glide', glideMode);
+    const vh = innerHeight;
+    for (const f of features) {
+      f.strip.style.transform = '';
+      f.track.classList.remove('is-glide');
+      f.track.style.height = '';
+      f.L = lefts(f);
+      if (glideMode) {
+        f.viewport.scrollLeft = 0;
+        f.travel = Math.max(0, f.strip.scrollWidth - f.viewport.clientWidth);
+        if (f.travel > 16) {
+          f.isGlide = true;
+          f.track.classList.add('is-glide');
+          f.travel = Math.max(0, f.strip.scrollWidth - f.viewport.clientWidth);
+          f.len = Math.round(f.travel * 1.05);
+          f.track.style.height = `${vh + f.len}px`;
+          f.targetP = f.len > 0 ? clamp01(-f.track.getBoundingClientRect().top / f.len) : 0;
+          f.smoothP = f.targetP;
+        } else {
+          f.isGlide = false;
+          f.len = 0;
+        }
+        f.viewport.tabIndex = -1;
+      } else {
+        f.isGlide = false;
+        f.travel = 0;
+        f.len = 0;
+        f.viewport.tabIndex = 0;
+      }
+      f.active = null;
+    }
+    syncDuoPill();
+    wake(true);
+  }
+
+  // ——— Single 120fps Frame-Rate-Independent Spring Lerp Loop (0% CPU when idle!) ———
+  const runhead = document.querySelector('.runhead');
+  const ambient = document.querySelector('.ambient');
+  const where = runhead.querySelector('.where');
+  const stepLabel = runhead.querySelector('.step');
+  const readBar = runhead.querySelector('.read-bar i');
+  const heroTrigger = document.querySelector('.about');
+  let rafId = 0;
+  let lastTime = 0;
+  let smoothRead = 0;
+
+  function wake(snap) {
+    if (snap) lastTime = 0;
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    rafId = 0;
+    const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+    lastTime = now;
+    const alpha = (reduce.matches || dt <= 0) ? 1 : 1 - Math.exp(-15 * dt);
+    const vh = innerHeight;
+    let animating = false;
+    let current = null;
+
+    // Smooth global reading progress hairline
+    const maxDoc = Math.max(1, root.scrollHeight - vh);
+    const targetRead = clamp01(scrollY / maxDoc);
+    if (Math.abs(targetRead - smoothRead) > 0.0003) {
+      smoothRead += (targetRead - smoothRead) * alpha;
+      animating = true;
+    } else {
+      smoothRead = targetRead;
+    }
+    readBar.style.transform = `scaleX(${smoothRead.toFixed(4)})`;
+
+    for (const f of features) {
+      const s = f.sec.getBoundingClientRect();
+      if (s.top < vh * 0.45 && s.bottom > vh * 0.45) current = f;
+
+      // Smooth spring-damped numeral parallax
+      if (!reduce.matches) {
+        const h = f.head.getBoundingClientRect();
+        if (h.bottom > -240 && h.top < vh + 240) {
+          f.targetNumY = (h.top + h.height / 2 - vh / 2) * -0.11;
+          if (Math.abs(f.targetNumY - f.smoothNumY) > 0.08) {
+            f.smoothNumY += (f.targetNumY - f.smoothNumY) * alpha;
+            animating = true;
+          } else {
+            f.smoothNumY = f.targetNumY;
+          }
+          f.numWrap.style.transform = `translate3d(0, ${f.smoothNumY.toFixed(2)}px, 0)`;
+        }
+      }
+
+      if (!f.visible) continue;
+
+      if (glideMode && f.isGlide) {
+        const r = f.track.getBoundingClientRect();
+        f.targetP = f.len > 0 ? clamp01(-r.top / f.len) : 0;
+        const diff = f.targetP - f.smoothP;
+        if (Math.abs(diff) > 0.00025) {
+          f.smoothP += diff * alpha;
+          animating = true;
+        } else {
+          f.smoothP = f.targetP;
+        }
+        const p = f.smoothP;
+        f.strip.style.transform = `translate3d(${(-p * f.travel).toFixed(2)}px, 0, 0)`;
+        f.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+        const inView = r.top < vh * 0.5 && r.bottom > vh * 0.25;
+        const step = Math.min(f.n - 1, Math.round(p * (f.n - 1)));
+        setActive(f, inView ? step : null);
+      } else {
+        const vr = f.viewport.getBoundingClientRect();
+        const inView = vr.top < vh * 0.85 && vr.bottom > vh * 0.15;
+        const step = f.selected != null ? f.selected : flatStep(f);
+        setActive(f, inView ? step : null);
+        const max = f.viewport.scrollWidth - f.viewport.clientWidth;
+        const p = max > 2 ? clamp01(f.viewport.scrollLeft / max) : (f.n > 1 ? step / (f.n - 1) : 1);
+        f.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+    }
+
+    const showHead = heroTrigger.getBoundingClientRect().bottom < 0;
+    if (ambient && !reduce.matches) {
+      const docMax = Math.max(1, document.documentElement.scrollHeight - vh);
+      const sp = clamp01(window.scrollY / docMax);
+      const gx = Math.sin(sp * Math.PI * 2) * 4.5;
+      const gy = Math.cos(sp * Math.PI) * 3.5;
+      ambient.style.transform = `translate3d(${gx.toFixed(2)}%, ${gy.toFixed(2)}%, 0)`;
+    }
+    runhead.classList.toggle('is-on', showHead);
+    runhead.inert = !showHead;
+    if (current) {
+      where.textContent = `${current.num} · ${current.title}`;
+      stepLabel.textContent = current.active != null ? `${current.active + 1} / ${current.n}` : '';
+    } else {
+      where.textContent = '';
+      stepLabel.textContent = '';
+    }
+    const activeHash = current ? `#${current.sec.id}` : '';
+    document.querySelectorAll('.jump-list a').forEach(a => {
+      if (a.getAttribute('href') === activeHash) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+
+    if (animating) rafId = requestAnimationFrame(tick);
+    else lastTime = 0;
+  }
+
+  addEventListener('scroll', () => wake(false), { passive: true });
+  addEventListener('resize', layout);
+  wide.addEventListener('change', layout);
+  reduce.addEventListener('change', layout);
+  layout();
+  if (document.fonts) document.fonts.ready.then(layout);
+})();
 </script>
 </body>
 </html>
