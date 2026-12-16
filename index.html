@@ -513,11 +513,20 @@
   .glide #side-project .arrow, .glide #side-project .break { height: min(var(--h), calc((100cqi - var(--strip-start) - var(--strip-end)) * 900 / 1440)); }
 
   .rail-title { margin: 0 0 16px; color: var(--mute); line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
-  .rail-count { display: flex; align-items: baseline; gap: 8px; margin: 0; }
-  .rail-count b { font: 600 24px/1 var(--sans); letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .rail-count span { color: var(--mute); }
-  .rail-bar { height: 2px; margin: 16px 0 20px; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
-  .rail-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  .rail-count { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+  .rail-count b {
+    display: inline-block;
+    font: 500 34px/.92 var(--serif); font-optical-sizing: auto;
+    letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #ffe0c2 0%, #f08a4b 48%, #c95220 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .rail-count span {
+    font: 400 13px/1 var(--serif); font-style: italic;
+    letter-spacing: .04em; color: var(--mute);
+  }
+  .rail-bar { height: 2px; margin: 14px 0 20px; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
+  .rail-bar i { display: block; height: 100%; background: linear-gradient(90deg, #c95220, #f59c5b); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
   .steps { position: relative; }
   .step-pill {
     position: absolute; left: -8px; right: 0; top: 0; height: 36px; z-index: 0;
