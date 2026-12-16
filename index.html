@@ -16,7 +16,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400..500&family=Space+Grotesk:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/shots/home/app-store-banner.webp">
 <link rel="preload" as="image" href="assets/shots/home/duo-02-home-en-history-toast.webp">
 <style>
@@ -515,18 +515,15 @@
   .rail-title { margin: 0 0 16px; color: var(--mute); line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
   .rail-count { display: flex; align-items: baseline; gap: 6px; margin: 0; }
   .rail-count b {
-    display: inline-block;
-    font: 500 34px/.92 var(--serif); font-optical-sizing: auto;
-    letter-spacing: -.03em; font-variant-numeric: tabular-nums;
-    background: linear-gradient(180deg, #ffe0c2 0%, #f08a4b 48%, #c95220 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font: 500 28px/1 "Space Grotesk", var(--sans);
+    letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums;
   }
   .rail-count span {
-    font: 400 13px/1 var(--serif); font-style: italic;
-    letter-spacing: .04em; color: var(--mute);
+    font: 400 13px/1 "Space Grotesk", var(--sans);
+    letter-spacing: .04em; color: var(--mute); font-variant-numeric: tabular-nums;
   }
   .rail-bar { height: 2px; margin: 14px 0 20px; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
-  .rail-bar i { display: block; height: 100%; background: linear-gradient(90deg, #c95220, #f59c5b); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  .rail-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
   .steps { position: relative; }
   .step-pill {
     position: absolute; left: -8px; right: 0; top: 0; height: 36px; z-index: 0;
