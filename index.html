@@ -858,6 +858,15 @@
         <div><dt>Live quota and credit state</dt><dd>The header displays remaining daily queries and current credit balance during the conversation.</dd></div>
         <div><dt>Inline preview and direct export</dt><dd>Users play generated photos and videos inside the thread, save the file, or request another edit.</dd></div>
       </dl>
+      <p class="stack" data-reveal style="--d: 300ms">
+        <span class="stack-chip mono">Swift</span>
+        <span class="stack-chip mono">Flutter</span>
+        <span class="stack-chip mono">Dart</span>
+        <span class="stack-chip mono">Pigeon</span>
+        <span class="stack-chip mono">SQLite</span>
+        <span class="stack-chip mono">Firebase</span>
+        <span class="stack-chip mono">Push Notification</span>
+      </p>
     </div>
     <div class="track">
       <div class="pin">
@@ -1528,9 +1537,9 @@
       const tail = sec.querySelector('.stack') || sec.querySelector('.built') || title;
       const titleTop = title.getBoundingClientRect().top + window.scrollY;
       const tailBottom = tail.getBoundingClientRect().bottom + window.scrollY;
-      const idealTop = titleTop - 80;
-      const fitTailTop = tailBottom - window.innerHeight + 32;
-      const dest = Math.max(0, Math.round(Math.max(idealTop, Math.min(fitTailTop, titleTop - 68))));
+      const idealTop = titleTop - 136;
+      const fitTailTop = tailBottom - window.innerHeight + 36;
+      const dest = Math.max(0, Math.round(Math.max(idealTop, Math.min(fitTailTop, titleTop - 88))));
       history.replaceState(null, '', `#${id}`);
       window.scrollTo({ top: dest, behavior: smooth() });
     });
