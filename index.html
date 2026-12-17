@@ -422,17 +422,23 @@
   .deck { margin: 20px 0 0; max-width: 34em; color: var(--soft); font-size: 19px; line-height: 1.5; }
   .built {
     grid-column: 5 / span 8;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px;
-    margin: 56px 0 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px;
+    margin: 40px 0 0;
   }
-  .built > div { position: relative; padding-top: 16px; }
+  .built > div { position: relative; padding-top: 14px; }
   .built > div::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
     background: linear-gradient(90deg, rgb(224 106 50 / .30), rgb(255 255 255 / .08) 38%, rgb(255 255 255 / .03));
   }
-  .built dt { margin-bottom: 8px; font-size: 15px; font-weight: 500; }
-  .built dd { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
-  .stack { grid-column: 5 / span 8; display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0; }
+  .built dt { margin-bottom: 6px; font-size: 15px; font-weight: 500; }
+  .built dd { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.55; }
+  .stack { grid-column: 5 / span 8; display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
+  #side-project .kicker { margin-bottom: 10px; }
+  #side-project .deck { margin-top: 14px; font-size: 17.5px; line-height: 1.48; }
+  #side-project .built { gap: 14px 32px; margin-top: 24px; }
+  #side-project .built > div { padding-top: 10px; }
+  #side-project .built dd { font-size: 13px; line-height: 1.48; }
+  #side-project .stack { margin-top: 18px; }
   .stack-chip {
     padding: 4px 10px; border-radius: var(--r-xs);
     background: linear-gradient(180deg, rgb(255 244 234 / .045), rgb(255 255 255 / .018));
@@ -1509,6 +1515,25 @@
       setJump(j, willOpen);
     });
     j.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setJump(j, false)));
+  });
+
+  // ——— Smart feature jump: land with title below runhead AND skill chips in view ———
+  document.querySelectorAll('.nav a[href^="#"], .jump-list a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const sec = document.getElementById(id);
+      if (!sec || !sec.classList.contains('feature')) return;
+      e.preventDefault();
+      const title = sec.querySelector('.title') || sec;
+      const tail = sec.querySelector('.stack') || sec.querySelector('.built') || title;
+      const titleTop = title.getBoundingClientRect().top + window.scrollY;
+      const tailBottom = tail.getBoundingClientRect().bottom + window.scrollY;
+      const idealTop = titleTop - 80;
+      const fitTailTop = tailBottom - window.innerHeight + 32;
+      const dest = Math.max(0, Math.round(Math.max(idealTop, Math.min(fitTailTop, titleTop - 68))));
+      history.replaceState(null, '', `#${id}`);
+      window.scrollTo({ top: dest, behavior: smooth() });
+    });
   });
   document.addEventListener('click', e => {
     jumps.forEach(j => { if (j.classList.contains('is-open') && !j.contains(e.target)) setJump(j, false); });
