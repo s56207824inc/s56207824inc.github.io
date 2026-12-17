@@ -277,6 +277,8 @@
   }
   .shot .zoom-badge .ic { width: 16px; height: 16px; }
   .shot:hover .zoom-badge, .shot:focus-visible .zoom-badge { opacity: 1; transform: none; }
+  .frame:not(.is-on) .shot { cursor: pointer; }
+  .frame:not(.is-on) .shot .zoom-badge { opacity: 0; pointer-events: none; }
   @media (hover: none) {
     .shot .zoom-badge { opacity: .82; transform: none; }
   }
@@ -1573,16 +1575,21 @@
     }
   }, { passive: true });
 
-  function wireShot(shot, label, getGroup) {
+  function wireShot(shot, label, getGroup, onActivate) {
     shot.insertAdjacentHTML('beforeend', ZOOM_ICON);
     shot.tabIndex = 0;
     shot.setAttribute('role', 'button');
     shot.setAttribute('aria-label', label);
-    const open = () => { const { items, idx, feature } = getGroup(); openLightbox(items, idx, feature); };
+    const open = e => {
+      if (e && e.target && e.target.closest('.compare-btn')) return;
+      if (onActivate && !onActivate()) return;
+      const { items, idx, feature } = getGroup();
+      openLightbox(items, idx, feature);
+    };
     shot.addEventListener('click', open);
     shot.addEventListener('keydown', e => {
       if (e.target !== shot) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); }
     });
   }
 
@@ -1596,13 +1603,24 @@
   features.forEach(f => {
     f.frames.forEach((fr, i) => {
       const cap = fr.querySelector('.t').textContent;
-      wireShot(fr.querySelector('.shot'), `Enlarge ${f.title}: ${cap}`, () => {
-        const items = f.frames.map((x, k) => {
-          const img = x.querySelector(x.classList.contains('is-phone') ? '.img-phone' : 'img');
-          return { src: img.src, alt: img.alt, kicker: `${f.num} · ${f.title} · ${k + 1} / ${f.n}`, title: x.querySelector('.t').textContent };
-        });
-        return { items, idx: i, feature: f };
-      });
+      wireShot(
+        fr.querySelector('.shot'),
+        `Focus or enlarge ${f.title}: ${cap}`,
+        () => {
+          const items = f.frames.map((x, k) => {
+            const img = x.querySelector(x.classList.contains('is-phone') ? '.img-phone' : 'img');
+            return { src: img.src, alt: img.alt, kicker: `${f.num} · ${f.title} · ${k + 1} / ${f.n}`, title: x.querySelector('.t').textContent };
+          });
+          return { items, idx: i, feature: f };
+        },
+        () => {
+          if (!fr.classList.contains('is-on')) {
+            goStep(f, i);
+            return false;
+          }
+          return true;
+        }
+      );
     });
   });
 
