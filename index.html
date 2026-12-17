@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400..500&family=Space+Grotesk:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/shots/home/app-store-banner.webp">
 <link rel="preload" as="image" href="assets/shots/home/duo-02-home-en-history-toast.webp">
+<link rel="preload" as="image" href="assets/shots/home/iphone-01-home-history-toast.webp">
 <style>
   :root {
     --bg: #0e0e10;
@@ -226,18 +227,38 @@
   }
   .lead-photo figcaption { margin-top: 20px; max-width: 68%; color: var(--mute); }
 
-  /* ——— Screenshots: full color at all times, crisp zoom & compare affordances ——— */
+  /* ——— Screenshots: shimmer placeholder, smooth reveal, crisp zoom & compare ——— */
+  @keyframes shotShimmer {
+    0% { background-position: 180% 0; }
+    100% { background-position: -80% 0; }
+  }
   .shot {
     position: relative; isolation: isolate; overflow: hidden;
     background: var(--surface-1); border-radius: var(--r-sm);
     box-shadow: 0 14px 36px rgb(0 0 0 / .42); cursor: zoom-in;
   }
+  .shot::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 22%, rgb(255 240 228 / .045) 44%, rgb(224 106 50 / .065) 50%, rgb(255 240 228 / .045) 56%, transparent 78%);
+    background-size: 220% 100%;
+    animation: shotShimmer 1.5s linear infinite;
+    opacity: 1;
+    transition: opacity .45s var(--ease);
+  }
+  .shot.is-ready::before { opacity: 0; animation: none; }
   .shot::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .10);
     transition: box-shadow .4s var(--ease);
   }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .shot img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+  .js .shot img:not(.compare-before):not(.img-duo):not(.img-phone) {
+    opacity: 0; transform: scale(1.018);
+    transition: opacity .52s var(--ease), transform .62s var(--ease);
+  }
+  .js .shot img.is-loaded:not(.compare-before):not(.img-duo):not(.img-phone) {
+    opacity: 1; transform: none;
+  }
   .lead-banner .shot img, .lead-photo .shot img, .frame.wide .shot img { position: absolute; inset: 0; }
   .zoom-badge, .compare-btn {
     background: var(--surface-glass); color: var(--ink);
@@ -693,6 +714,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
+    .shot::before { animation: none !important; }
+    .js .shot img { opacity: 1 !important; transform: none !important; }
     .js [data-reveal], .js .mask > span, .js .rule { opacity: 1; transform: none; }
     .numeral-wrap, .frame figure, .frame.is-on figure { transform: none !important; }
   }
@@ -774,7 +797,7 @@
   </figure>
   <figure class="lead-photo">
     <div class="shot"><img src="assets/shots/home/duo-02-home-en-history-toast.webp" width="1600" height="1126" alt="YouCam Makeup home screen on iPhone Duo" fetchpriority="high"></div>
-    <div class="shot inset"><img src="assets/shots/home/iphone-01-home-history-toast.webp" width="720" height="1559" alt="YouCam Makeup home screen on iPhone"></div>
+    <div class="shot inset"><img src="assets/shots/home/iphone-01-home-history-toast.webp" width="720" height="1559" alt="YouCam Makeup home screen on iPhone" fetchpriority="high"></div>
     <figcaption class="mono">YouCam Makeup on iPhone Duo and iPhone. See section 05 for the History module.</figcaption>
   </figure>
 </section>
@@ -802,17 +825,17 @@
         <div class="rail"></div>
         <div class="viewport" tabindex="0" aria-label="AI Agent, steps">
           <ol class="strip">
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-02-welcome.webp" width="720" height="1559" alt="AI Agent welcome message with suggested prompts" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Start from a prompt</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-02-welcome.webp" width="720" height="1559" alt="AI Agent welcome message with suggested prompts" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Start from a prompt</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-03-face-shape-prompt.webp" width="720" height="1559" alt="A photo sent with the request: recommend hairstyles suitable for my face shape" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Ask what suits your face</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-03-face-shape-prompt.webp" width="720" height="1559" alt="A photo sent with the request: recommend hairstyles suitable for my face shape" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Ask what suits your face</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-04-hairstyle-recommendations.webp" width="720" height="1559" alt="Three recommended hairstyles, each with a Try it button" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Get three styles to try</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-04-hairstyle-recommendations.webp" width="720" height="1559" alt="Three recommended hairstyles, each with a Try it button" decoding="async" fetchpriority="low"></div><figcaption><span class="n">03</span><span class="t">Get three styles to try</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-05-style-applied.webp" width="720" height="1559" alt="The Long Boho Waves style applied to the photo in the chat" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Apply one in the chat</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-05-style-applied.webp" width="720" height="1559" alt="The Long Boho Waves style applied to the photo in the chat" decoding="async" fetchpriority="low"></div><figcaption><span class="n">04</span><span class="t">Apply one in the chat</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-06-video-generated.webp" width="720" height="1559" alt="A five-second video made from the photo, shown in the chat" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Turn the photo into video</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-06-video-generated.webp" width="720" height="1559" alt="A five-second video made from the photo, shown in the chat" decoding="async" fetchpriority="low"></div><figcaption><span class="n">05</span><span class="t">Turn the photo into video</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-07-video-player.webp" width="720" height="1559" alt="The video playing full screen with a download button" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Play and save it</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-agent/iphone-07-video-player.webp" width="720" height="1559" alt="The video playing full screen with a download button" decoding="async" fetchpriority="low"></div><figcaption><span class="n">06</span><span class="t">Play and save it</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -848,17 +871,17 @@
         <div class="rail"></div>
         <div class="viewport" tabindex="0" aria-label="AI Hairstyle, steps">
           <ol class="strip">
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-01-style-picker.webp" width="720" height="1559" alt="Hairstyle picker with female and male styles" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Pick the styles to try</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-01-style-picker.webp" width="720" height="1559" alt="Hairstyle picker with female and male styles" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Pick the styles to try</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-02-batch-processing.webp" width="720" height="1559" alt="Processing message: you can view the results later in History" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Keep browsing while AI works</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-02-batch-processing.webp" width="720" height="1559" alt="Processing message: you can view the results later in History" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Keep browsing while AI works</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-03-result-undercut.webp" width="720" height="1559" alt="Result: dark brown undercut" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Result: undercut</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-03-result-undercut.webp" width="720" height="1559" alt="Result: dark brown undercut" decoding="async" fetchpriority="low"></div><figcaption><span class="n">03</span><span class="t">Result: undercut</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-04-result-middle-part.webp" width="720" height="1559" alt="Result: chestnut middle part" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Result: middle part</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-04-result-middle-part.webp" width="720" height="1559" alt="Result: chestnut middle part" decoding="async" fetchpriority="low"></div><figcaption><span class="n">04</span><span class="t">Result: middle part</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-05-result-topknot.webp" width="720" height="1559" alt="Result: dark topknot" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Result: topknot</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-05-result-topknot.webp" width="720" height="1559" alt="Result: dark topknot" decoding="async" fetchpriority="low"></div><figcaption><span class="n">05</span><span class="t">Result: topknot</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-06-result-wolf-cut.webp" width="720" height="1559" alt="Result: surfer wolf cut" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Result: wolf cut</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-hairstyle/iphone-06-result-wolf-cut.webp" width="720" height="1559" alt="Result: surfer wolf cut" decoding="async" fetchpriority="low"></div><figcaption><span class="n">06</span><span class="t">Result: wolf cut</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -894,13 +917,13 @@
         <div class="rail"></div>
         <div class="viewport" tabindex="0" aria-label="AI Wardrobe, steps">
           <ol class="strip">
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-01-batch-rendering-peacock.webp" width="720" height="1559" alt="Several outfits rendering at once; the peacock cocktail dress is shown" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Render many outfits at once</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-01-batch-rendering-peacock.webp" width="720" height="1559" alt="Several outfits rendering at once; the peacock cocktail dress is shown" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Render many outfits at once</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-02-result-floral-ballgown.webp" width="720" height="1559" alt="Result: floral satin ballgown" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Result: satin ballgown</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-02-result-floral-ballgown.webp" width="720" height="1559" alt="Result: floral satin ballgown" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Result: satin ballgown</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-03-result-grecian-gown.webp" width="720" height="1559" alt="Result: Grecian urn gown" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Result: Grecian gown</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-03-result-grecian-gown.webp" width="720" height="1559" alt="Result: Grecian urn gown" decoding="async" fetchpriority="low"></div><figcaption><span class="n">03</span><span class="t">Result: Grecian gown</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-04-result-peacock-upload.webp" width="720" height="1559" alt="The Upload tile at the start of the outfit list" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Upload your own outfit</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/ai-wardrobe/iphone-04-result-peacock-upload.webp" width="720" height="1559" alt="The Upload tile at the start of the outfit list" decoding="async" fetchpriority="low"></div><figcaption><span class="n">04</span><span class="t">Upload your own outfit</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -938,15 +961,15 @@
         <div class="viewport" tabindex="0" aria-label="Object Removal, steps">
           <ol class="strip">
             <li class="break"><span>Tap</span></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-02-tap-mask.webp" width="720" height="1559" alt="A tap marks the girl and the cat in red" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Tap to select</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-02-tap-mask.webp" width="720" height="1559" alt="A tap marks the girl and the cat in red" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Tap to select</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-03-tap-removed.webp" width="720" height="1559" alt="The girl and the cat are removed; the view behind them is filled in" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Removed with one tap</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-03-tap-removed.webp" width="720" height="1559" alt="The girl and the cat are removed; the view behind them is filled in" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Removed with one tap</span></figcaption></figure></li>
             <li class="break"><span>Lasso</span></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-04-lasso-drawing.webp" width="720" height="1559" alt="A lasso drawn around the island, with a magnifier in the corner" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Draw around it</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-04-lasso-drawing.webp" width="720" height="1559" alt="A lasso drawn around the island, with a magnifier in the corner" decoding="async" fetchpriority="low"></div><figcaption><span class="n">03</span><span class="t">Draw around it</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="The lasso turns into a red mask over the island" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">The lasso becomes a mask</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="The lasso turns into a red mask over the island" decoding="async" fetchpriority="low"></div><figcaption><span class="n">04</span><span class="t">The lasso becomes a mask</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot shot-compare"><img src="assets/shots/object-removal/iphone-06-lasso-removed.webp" width="720" height="1559" alt="The island is removed; open sea remains" loading="lazy" decoding="async"><img class="compare-before" src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="" aria-hidden="true" loading="lazy" decoding="async"><button type="button" class="compare-btn" aria-label="Hold to compare before and after">Hold to compare</button></div><figcaption><span class="n">05</span><span class="t">The island is gone</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot shot-compare"><img src="assets/shots/object-removal/iphone-06-lasso-removed.webp" width="720" height="1559" alt="The island is removed; open sea remains" decoding="async" fetchpriority="low"><img class="compare-before" src="assets/shots/object-removal/iphone-05-lasso-mask.webp" width="720" height="1559" alt="" aria-hidden="true" decoding="async" fetchpriority="low"><button type="button" class="compare-btn" aria-label="Hold to compare before and after">Hold to compare</button></div><figcaption><span class="n">05</span><span class="t">The island is gone</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -980,9 +1003,9 @@
         <div class="rail"></div>
         <div class="viewport" tabindex="0" aria-label="History, steps">
           <ol class="strip">
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-01-list-hair-retouch.webp" width="720" height="1559" alt="History list filtered to Hair Retouch, with photo and video tabs" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Every result in one list</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-01-list-hair-retouch.webp" width="720" height="1559" alt="History list filtered to Hair Retouch, with photo and video tabs" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Every result in one list</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-02-result-detail-hair-retouch.webp" width="720" height="1559" alt="One result open, with Save, Edit Photo, Try Again, Animate and Share" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Open one to save or share</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/history/iphone-02-result-detail-hair-retouch.webp" width="720" height="1559" alt="One result open, with Save, Edit Photo, Try Again, Animate and Share" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Open one to save or share</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -1018,9 +1041,9 @@
         <div class="rail"></div>
         <div class="viewport" tabindex="0" aria-label="Credit System, steps">
           <ol class="strip">
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-01-settings-card.webp" width="720" height="1559" alt="Settings with the My Credits card: subscription and pay-as-you-go balances" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Balance in Settings</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-01-settings-card.webp" width="720" height="1559" alt="Settings with the My Credits card: subscription and pay-as-you-go balances" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Balance in Settings</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-02-credit-ledger.webp" width="720" height="1559" alt="Credit ledger by day: each hair retouch costs 2 credits, a failed one returns 2" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Every charge and refund</span></figcaption></figure></li>
+            <li class="frame"><figure><div class="shot"><img src="assets/shots/credits/iphone-02-credit-ledger.webp" width="720" height="1559" alt="Credit ledger by day: each hair retouch costs 2 credits, a failed one returns 2" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Every charge and refund</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -1095,23 +1118,23 @@
         <div class="viewport" tabindex="0" aria-label="Side Project, workflow">
           <ol class="strip">
             <li class="break"><span>Discover</span></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01-trends.webp" width="1440" height="900" alt="Trends view showing 12-month hiring demand curves across 14 engineering domains, with AI Agent highlighted at 4,820 roles and 129 percent growth" loading="lazy" decoding="async"></div><figcaption><span class="n">01</span><span class="t">Track 12-month hiring trends</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01-trends.webp" width="1440" height="900" alt="Trends view showing 12-month hiring demand curves across 14 engineering domains, with AI Agent highlighted at 4,820 roles and 129 percent growth" decoding="async" fetchpriority="low"></div><figcaption><span class="n">01</span><span class="t">Track 12-month hiring trends</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01b-trends-subtracks.webp" width="1440" height="900" alt="AI Agent domain drill-down showing five sub-tracks, led by Agent Infra with 1,240 roles and 202 percent growth" loading="lazy" decoding="async"></div><figcaption><span class="n">02</span><span class="t">Drill into AI Agent sub-tracks</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01b-trends-subtracks.webp" width="1440" height="900" alt="AI Agent domain drill-down showing five sub-tracks, led by Agent Infra with 1,240 roles and 202 percent growth" decoding="async" fetchpriority="low"></div><figcaption><span class="n">02</span><span class="t">Drill into AI Agent sub-tracks</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01c-trends-skills.webp" width="1440" height="900" alt="Agent Infra required skills breakdown grouped into Core, Common, and Nice to have bars, beside a personal gap panel showing Have and Missing skills" loading="lazy" decoding="async"></div><figcaption><span class="n">03</span><span class="t">Inspect required skills and gaps</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-01c-trends-skills.webp" width="1440" height="900" alt="Agent Infra required skills breakdown grouped into Core, Common, and Nice to have bars, beside a personal gap panel showing Have and Missing skills" decoding="async" fetchpriority="low"></div><figcaption><span class="n">03</span><span class="t">Inspect required skills and gaps</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-02-profile.webp" width="1440" height="900" alt="Career Profile extracted from a resume, displaying target roles, 35 structured skills, locations, work mode, and experience" loading="lazy" decoding="async"></div><figcaption><span class="n">04</span><span class="t">Extract locked career profile</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-02-profile.webp" width="1440" height="900" alt="Career Profile extracted from a resume, displaying target roles, 35 structured skills, locations, work mode, and experience" decoding="async" fetchpriority="low"></div><figcaption><span class="n">04</span><span class="t">Extract locked career profile</span></figcaption></figure></li>
             <li class="break"><span>Triage &amp; Ask</span></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-03-jobs.webp" width="1440" height="900" alt="Jobs feed displaying scored openings from Greenhouse and Cake with 89 percent match badges, salary ranges, and matched skill strengths" loading="lazy" decoding="async"></div><figcaption><span class="n">05</span><span class="t">Browse scored multi-board jobs</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-03-jobs.webp" width="1440" height="900" alt="Jobs feed displaying scored openings from Greenhouse and Cake with 89 percent match badges, salary ranges, and matched skill strengths" decoding="async" fetchpriority="low"></div><figcaption><span class="n">05</span><span class="t">Browse scored multi-board jobs</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-04-right-click-ask.webp" width="1440" height="900" alt="Right-clicking a job card on the left opens an anchored inline AI composer pre-filled with job ID 9106 and quick prompts" loading="lazy" decoding="async"></div><figcaption><span class="n">06</span><span class="t">Right-click card to ask AI</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-04-right-click-ask.webp" width="1440" height="900" alt="Right-clicking a job card on the left opens an anchored inline AI composer pre-filled with job ID 9106 and quick prompts" decoding="async" fetchpriority="low"></div><figcaption><span class="n">06</span><span class="t">Right-click card to ask AI</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-05-assistant-chat.webp" width="1440" height="900" alt="Floating AI assistant popover breaking down an 83 out of 100 fit score across Tech, Domain, and Threshold Fit with gap checks" loading="lazy" decoding="async"></div><figcaption><span class="n">07</span><span class="t">Inspect fit score in AI chat</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-05-assistant-chat.webp" width="1440" height="900" alt="Floating AI assistant popover breaking down an 83 out of 100 fit score across Tech, Domain, and Threshold Fit with gap checks" decoding="async" fetchpriority="low"></div><figcaption><span class="n">07</span><span class="t">Inspect fit score in AI chat</span></figcaption></figure></li>
             <li class="break"><span>Saved &amp; Prep</span></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-07-saved.webp" width="1440" height="900" alt="Saved jobs clustered into locked interview tracks with focus summaries and cached prep status" loading="lazy" decoding="async"></div><figcaption><span class="n">08</span><span class="t">Cluster saved roles by track</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-07-saved.webp" width="1440" height="900" alt="Saved jobs clustered into locked interview tracks with focus summaries and cached prep status" decoding="async" fetchpriority="low"></div><figcaption><span class="n">08</span><span class="t">Cluster saved roles by track</span></figcaption></figure></li>
             <li class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12L9.5 17.5"/></svg></li>
-            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-08-prep-bundle.webp" width="1440" height="900" alt="Cached interview prep bundle displaying Shared Strengths, Priority Skill Gaps, and Interview Topics served without extra Pro model calls" loading="lazy" decoding="async"></div><figcaption><span class="n">09</span><span class="t">Open cached interview prep</span></figcaption></figure></li>
+            <li class="frame web"><figure><div class="shot"><img src="assets/shots/effortless/web-08-prep-bundle.webp" width="1440" height="900" alt="Cached interview prep bundle displaying Shared Strengths, Priority Skill Gaps, and Interview Topics served without extra Pro model calls" decoding="async" fetchpriority="low"></div><figcaption><span class="n">09</span><span class="t">Open cached interview prep</span></figcaption></figure></li>
           </ol>
         </div>
         <div class="pager wrap no-js-hide"></div>
@@ -1155,6 +1178,29 @@
   const ARROW = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
   let glideMode = false;
+
+  // ——— Image shimmer placeholder & smooth reveal ———
+  document.querySelectorAll('.shot').forEach(shot => {
+    const imgs = [...shot.querySelectorAll('img:not(.compare-before)')];
+    const primary = imgs[0];
+    if (!primary) { shot.classList.add('is-ready'); return; }
+    const finish = img => {
+      img.classList.add('is-loaded');
+      if (img === primary) shot.classList.add('is-ready');
+    };
+    imgs.forEach(img => {
+      if (img.complete && img.naturalWidth > 0) {
+        finish(img);
+      } else {
+        const onDone = () => {
+          if (img.decode) img.decode().catch(() => {}).finally(() => finish(img));
+          else finish(img);
+        };
+        img.addEventListener('load', onDone, { once: true });
+        img.addEventListener('error', () => finish(img), { once: true });
+      }
+    });
+  });
 
   // ——— Entrances ———
   const seen = new IntersectionObserver(entries => {
