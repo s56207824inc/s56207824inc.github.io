@@ -427,7 +427,10 @@
     position: relative;
     overflow-x: auto; overscroll-behavior-x: contain;
     scrollbar-width: none;
+    cursor: grab;
   }
+  .viewport img { -webkit-user-drag: none; user-select: none; }
+  .viewport.is-dragging, .viewport.is-dragging * { cursor: grabbing !important; user-select: none; }
   @media (pointer: coarse) {
     .viewport { scroll-snap-type: x proximity; }
   }
@@ -1575,12 +1578,15 @@
     }
   }, { passive: true });
 
+  let dragSuppressUntil = 0;
+
   function wireShot(shot, label, getGroup, onActivate) {
     shot.insertAdjacentHTML('beforeend', ZOOM_ICON);
     shot.tabIndex = 0;
     shot.setAttribute('role', 'button');
     shot.setAttribute('aria-label', label);
     const open = e => {
+      if (performance.now() < dragSuppressUntil) return;
       if (e && e.target && e.target.closest('.compare-btn')) return;
       if (onActivate && !onActivate()) return;
       const { items, idx, feature } = getGroup();
@@ -1601,6 +1607,66 @@
   leadShots.forEach((s, i) => wireShot(s, `Enlarge ${leadItems[i].kicker} screenshot`, () => ({ items: leadItems, idx: i })));
 
   features.forEach(f => {
+    f.viewport.addEventListener('dragstart', e => e.preventDefault());
+    let dragActive = false;
+    let dragged = false;
+    let startX = 0;
+    let startY = 0;
+    let startScrollY = 0;
+    let startScrollLeft = 0;
+    let trackTop = 0;
+    let dragRatio = 1;
+    let activePid = null;
+
+    const endDrag = () => {
+      if (!dragActive) return;
+      dragActive = false;
+      f.viewport.classList.remove('is-dragging');
+      if (activePid != null && f.viewport.hasPointerCapture?.(activePid)) {
+        try { f.viewport.releasePointerCapture(activePid); } catch {}
+      }
+      activePid = null;
+      if (dragged) dragSuppressUntil = performance.now() + 120;
+      dragged = false;
+    };
+
+    f.viewport.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target.closest('.compare-btn, button, a')) return;
+      dragActive = true;
+      dragged = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startScrollY = window.scrollY;
+      startScrollLeft = f.viewport.scrollLeft;
+      trackTop = f.track.getBoundingClientRect().top + window.scrollY;
+      dragRatio = f.travel > 0 ? f.len / f.travel : 1;
+      activePid = e.pointerId;
+    });
+
+    f.viewport.addEventListener('pointermove', e => {
+      if (!dragActive || e.pointerId !== activePid) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!dragged) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        dragged = true;
+        f.viewport.classList.add('is-dragging');
+        try { f.viewport.setPointerCapture(activePid); } catch {}
+      }
+      e.preventDefault();
+      if (glideMode && f.isGlide) {
+        const nextY = Math.max(trackTop, Math.min(trackTop + f.len, startScrollY - dx * dragRatio));
+        window.scrollTo({ top: nextY, behavior: 'instant' });
+      } else {
+        f.viewport.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    f.viewport.addEventListener('pointerup', endDrag);
+    f.viewport.addEventListener('pointercancel', endDrag);
+    f.viewport.addEventListener('lostpointercapture', endDrag);
+
     f.frames.forEach((fr, i) => {
       const cap = fr.querySelector('.t').textContent;
       wireShot(
