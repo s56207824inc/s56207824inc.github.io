@@ -175,10 +175,10 @@
   }
   .jump-list a {
     display: flex; align-items: center; gap: 12px;
-    min-height: 40px; padding: 8px 12px; border-radius: var(--r-xs);
+    min-height: 40px; padding: 8px 12px; border-radius: 10px;
     font-size: 13px; color: var(--soft); white-space: nowrap;
     opacity: 0; transform: translateY(-4px);
-    transition: background .15s, color .15s, opacity .22s var(--ease), transform .24s var(--ease);
+    transition: background .16s var(--ease), color .16s, box-shadow .16s, opacity .22s var(--ease), transform .24s var(--ease);
   }
   .jump.is-open .jump-list a { opacity: 1; transform: none; }
   .jump.is-open .jump-list a:nth-child(2) { transition-delay: 20ms; }
@@ -189,12 +189,21 @@
   .jump.is-open .jump-list a:nth-child(7) { transition-delay: 120ms; }
   .jump.is-open .jump-list a:nth-child(8) { transition-delay: 140ms; }
   .jump-list .jump-div { height: 1px; margin: 6px 4px; background: var(--border); border: 0; }
-  .jump-list a:hover { background: var(--surface-2); color: var(--ink); }
-  .jump-list a[aria-current="location"] { color: var(--ink); background: var(--accent-soft); }
+  .jump-list a:hover {
+    background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .045));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .20);
+    color: var(--ink);
+  }
+  .jump-list a:hover .mono { color: var(--soft); }
+  .jump-list a[aria-current="location"] {
+    color: var(--ink);
+    background: linear-gradient(135deg, rgb(255 248 242 / .10), rgb(224 106 50 / .10));
+    box-shadow: inset 0 1px 0 rgb(255 236 220 / .22), inset 0 0 0 1px rgb(224 106 50 / .22);
+  }
   .jump-list a[aria-current="location"] .mono { color: var(--accent-hover); }
   .jump-list a[aria-current="location"]::after {
     content: ""; width: 6px; height: 6px; border-radius: var(--r-pill);
-    background: var(--accent); margin-left: auto;
+    background: var(--accent); box-shadow: 0 0 8px rgb(224 106 50 / .75); margin-left: auto;
   }
   .jump-list .mono { color: var(--mute); }
   .bar .jump { display: none; }
