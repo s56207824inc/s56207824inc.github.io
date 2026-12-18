@@ -1531,22 +1531,37 @@
     j.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setJump(j, false)));
   });
 
-  // ——— Smart feature jump: land with title below runhead AND skill chips in view ———
+  // ——— Smart feature jump & deep-link routing (#section or #section/step) ———
+  const parseDeepLink = () => {
+    const raw = (location.hash || '').replace(/^#\/?/, '').trim();
+    if (!raw) return null;
+    const [id, stepStr] = raw.split('/');
+    const sec = id ? document.getElementById(id) : null;
+    if (!sec || !sec.classList.contains('feature')) return null;
+    const stepNum = stepStr ? parseInt(stepStr, 10) : NaN;
+    const stepIdx = Number.isFinite(stepNum) && stepNum >= 1 ? stepNum - 1 : null;
+    return { id, sec, stepIdx };
+  };
+
+  const scrollToFeature = (sec, instant = false) => {
+    const title = sec.querySelector('.title') || sec;
+    const tail = sec.querySelector('.stack') || sec.querySelector('.built') || title;
+    const titleTop = title.getBoundingClientRect().top + window.scrollY;
+    const tailBottom = tail.getBoundingClientRect().bottom + window.scrollY;
+    const idealTop = titleTop - 136;
+    const fitTailTop = tailBottom - window.innerHeight + 36;
+    const dest = Math.max(0, Math.round(Math.max(idealTop, Math.min(fitTailTop, titleTop - 88))));
+    window.scrollTo({ top: dest, behavior: instant ? 'instant' : smooth() });
+  };
+
   document.querySelectorAll('.nav a[href^="#"], .jump-list a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const id = a.getAttribute('href').slice(1);
       const sec = document.getElementById(id);
       if (!sec || !sec.classList.contains('feature')) return;
       e.preventDefault();
-      const title = sec.querySelector('.title') || sec;
-      const tail = sec.querySelector('.stack') || sec.querySelector('.built') || title;
-      const titleTop = title.getBoundingClientRect().top + window.scrollY;
-      const tailBottom = tail.getBoundingClientRect().bottom + window.scrollY;
-      const idealTop = titleTop - 136;
-      const fitTailTop = tailBottom - window.innerHeight + 36;
-      const dest = Math.max(0, Math.round(Math.max(idealTop, Math.min(fitTailTop, titleTop - 88))));
       history.replaceState(null, '', `#${id}`);
-      window.scrollTo({ top: dest, behavior: smooth() });
+      scrollToFeature(sec, false);
     });
   });
   document.addEventListener('click', e => {
@@ -1816,22 +1831,36 @@
     f.nextB.disabled = k === f.n - 1;
   }
 
-  function goStep(f, i) {
-    f.selected = i;
+  function goStep(f, i, instant = false) {
+    const idx = Math.max(0, Math.min(f.n - 1, i));
+    f.selected = idx;
+    const beh = instant ? 'instant' : smooth();
     if (glideMode && f.isGlide) {
       const top = f.track.getBoundingClientRect().top + scrollY;
-      const frac = f.n > 1 ? i / (f.n - 1) : 0;
-      scrollTo({ top: Math.round(top + frac * f.len), behavior: smooth() });
+      const frac = f.n > 1 ? idx / (f.n - 1) : 0;
+      scrollTo({ top: Math.round(top + frac * f.len), behavior: beh });
+      if (instant) {
+        f.targetP = frac;
+        f.smoothP = frac;
+      }
     } else if (glideMode && !f.isGlide) {
-      setActive(f, i);
-      const p = f.n > 1 ? i / (f.n - 1) : 1;
+      setActive(f, idx);
+      const p = f.n > 1 ? idx / (f.n - 1) : 1;
       f.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (instant) {
+        const top = f.track.getBoundingClientRect().top + scrollY - 80;
+        scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'instant' });
+      }
     } else {
-      setActive(f, i);
+      setActive(f, idx);
       const v = f.viewport;
       const max = Math.max(0, v.scrollWidth - v.clientWidth);
-      const target = max > 2 ? Math.min(max, f.L[i] - f.L[0]) : 0;
-      v.scrollTo({ left: target, behavior: smooth() });
+      const target = max > 2 ? Math.min(max, f.L[idx] - f.L[0]) : 0;
+      v.scrollTo({ left: target, behavior: beh });
+      if (instant) {
+        const top = f.track.getBoundingClientRect().top + scrollY - 72;
+        scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'instant' });
+      }
     }
   }
 
@@ -1984,12 +2013,39 @@
     else lastTime = 0;
   }
 
+  let userScrolled = false;
+  addEventListener('wheel', () => { userScrolled = true; }, { passive: true, once: true });
+  addEventListener('touchstart', () => { userScrolled = true; }, { passive: true, once: true });
+
+  function applyDeepLink(instant = false) {
+    const dl = parseDeepLink();
+    if (!dl) return false;
+    const f = features.find(x => x.sec === dl.sec);
+    // Prioritize target section images immediately when arriving via deep link
+    dl.sec.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    dl.sec.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
+    if (f && dl.stepIdx != null) {
+      goStep(f, dl.stepIdx, instant);
+    } else {
+      scrollToFeature(dl.sec, instant);
+    }
+    wake(true);
+    return true;
+  }
+
+  addEventListener('hashchange', () => applyDeepLink(false));
   addEventListener('scroll', () => wake(false), { passive: true });
   addEventListener('resize', layout);
   wide.addEventListener('change', layout);
   reduce.addEventListener('change', layout);
   layout();
-  if (document.fonts) document.fonts.ready.then(layout);
+  const hasInitialDeepLink = applyDeepLink(true);
+  if (document.fonts) {
+    document.fonts.ready.then(() => {
+      layout();
+      if (hasInitialDeepLink && !userScrolled) applyDeepLink(true);
+    });
+  }
 })();
 </script>
 </body>
