@@ -177,14 +177,15 @@
   .nav .nav-side { padding-left: 20px; border-left: 1px solid var(--border-strong); }
   .topbar .where {
     position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: grid; place-items: center;
+    color: var(--ink); white-space: nowrap; overflow: hidden;
     opacity: 0; transform: translateY(6px); filter: blur(4px); pointer-events: none;
     transition: opacity .36s var(--ease), transform .44s var(--ease), filter .36s var(--ease);
   }
   .topbar.is-scrolled .where {
     opacity: 1; transform: none; filter: none; pointer-events: auto;
   }
+  .topbar .where > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .topbar-right {
     position: relative; flex: none;
     display: flex; align-items: center; justify-content: flex-end;
@@ -197,7 +198,28 @@
   .topbar.is-scrolled .topbar-tools {
     opacity: 1; transform: none; filter: none; pointer-events: auto;
   }
-  .topbar .step { color: var(--mute); white-space: nowrap; }
+  .topbar .step {
+    display: inline-flex; align-items: center; justify-content: flex-end;
+    color: var(--mute); white-space: nowrap; min-width: 4.5ch;
+  }
+  .topbar .step-sep { white-space: pre; }
+  .topbar .slot {
+    display: inline-grid; align-items: center; justify-items: center;
+    overflow: hidden; padding-block: 2px; margin-block: -2px;
+  }
+  .topbar .slot-in, .topbar .slot-out {
+    grid-area: 1 / 1; white-space: nowrap; will-change: transform, opacity;
+  }
+  .topbar .slot-in.is-enter { animation: topbarSlotIn .38s var(--ease) both; }
+  .topbar .slot-out { animation: topbarSlotOut .26s var(--ease) both; pointer-events: none; }
+  @keyframes topbarSlotIn {
+    from { opacity: 0; transform: translate3d(0, calc(var(--dir, 1) * 78%), 0); filter: blur(3px); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+  @keyframes topbarSlotOut {
+    from { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+    to { opacity: 0; transform: translate3d(0, calc(var(--dir, 1) * -78%), 0); filter: blur(3px); }
+  }
   .topbar-cta {
     position: absolute; right: 0;
     transition: opacity .34s var(--ease), transform .44s var(--ease), filter .34s var(--ease), background-color .2s;
@@ -444,6 +466,7 @@
     transition: opacity .36s var(--ease), transform .48s var(--ease);
   }
   .frame.wide.is-phone .shot .img-phone { opacity: 1; transform: scale(1); }
+  .frame.wide.is-mode-hidden, .steps li.is-mode-hidden { display: none; }
   .frame.web figure {
     --web-w: min(calc(var(--h) * 1440 / 900), calc(100vw - 2 * var(--edge)));
     --web-h: min(var(--h), calc((100vw - 2 * var(--edge)) * 900 / 1440));
@@ -1483,6 +1506,9 @@
     const segPill = duoBar.querySelector('.seg-pill');
     const duoNote = duoBar.querySelector('.duo-note');
     const duoFrames = [...duoSec.querySelectorAll('.frame.wide')];
+    const allDuoFrames = [...duoFeature.frames];
+    const allDuoSteps = [...duoFeature.steps];
+    const duoTotal = duoFeature.rail.querySelector('.rail-count span');
     let currentMode = 'duo';
     let morphTimer = 0;
 
@@ -1518,8 +1544,19 @@
           duoFeature.viewport.scrollTo({ left: 0, behavior: smooth() });
         }
 
-        duoFrames.forEach(fr => fr.classList.toggle('is-phone', mode === 'phone' && Boolean(fr.querySelector('.img-phone'))));
+        const isPhone = mode === 'phone';
+        duoFrames.forEach(fr => fr.classList.toggle('is-phone', isPhone && Boolean(fr.querySelector('.img-phone'))));
+        allDuoFrames.forEach((fr, idx) => {
+          const hide = isPhone && !fr.querySelector('.img-phone');
+          fr.classList.toggle('is-mode-hidden', hide);
+          allDuoSteps[idx]?.parentElement?.classList.toggle('is-mode-hidden', hide);
+        });
+        duoFeature.frames = allDuoFrames.filter(fr => !fr.classList.contains('is-mode-hidden'));
+        duoFeature.steps = allDuoSteps.filter((_, idx) => !allDuoFrames[idx].classList.contains('is-mode-hidden'));
+        duoFeature.n = duoFeature.frames.length;
+        if (duoTotal) duoTotal.textContent = `/ ${duoFeature.n}`;
         duoFeature.selected = 0;
+        duoFeature.active = null;
         duoFeature.targetP = 0;
         wake();
 
@@ -1812,11 +1849,11 @@
             const img = (x.classList.contains('is-phone') && x.querySelector('.img-phone')) || x.querySelector('img');
             return { src: img.src, alt: img.alt, kicker: `${f.num} · ${f.title} · ${k + 1} / ${f.n}`, title: x.querySelector('.t').textContent };
           });
-          return { items, idx: i, feature: f };
+          return { items, idx: Math.max(0, f.frames.indexOf(fr)), feature: f };
         },
         () => {
           if (!fr.classList.contains('is-on')) {
-            goStep(f, i);
+            goStep(f, Math.max(0, f.frames.indexOf(fr)));
             return false;
           }
           return true;
@@ -1964,6 +2001,43 @@
   const ambient = document.querySelector('.ambient');
   const where = topbar.querySelector('.where');
   const stepLabel = topbar.querySelector('.step');
+  const stepNumEl = document.createElement('span');
+  stepNumEl.className = 'slot';
+  const stepSepEl = document.createElement('span');
+  stepSepEl.className = 'step-sep';
+  const stepTotalEl = document.createElement('span');
+  stepTotalEl.className = 'slot';
+  stepLabel.append(stepNumEl, stepSepEl, stepTotalEl);
+  let lastWhereNum = null;
+  let lastStepNum = null;
+  let lastStepTotal = null;
+  function swapSlot(el, nextText, dir = 1) {
+    const prevText = el.dataset.val ?? '';
+    if (prevText === nextText) return;
+    el.dataset.val = nextText;
+    el.querySelectorAll('.slot-out').forEach(node => node.remove());
+    const current = el.querySelector('.slot-in');
+    if (!nextText || !prevText || reduce.matches) {
+      el.innerHTML = '';
+      if (nextText) {
+        const span = document.createElement('span');
+        span.className = 'slot-in';
+        span.textContent = nextText;
+        el.append(span);
+      }
+      return;
+    }
+    if (current) {
+      current.className = 'slot-out';
+      current.style.setProperty('--dir', String(dir));
+      current.addEventListener('animationend', () => current.remove(), { once: true });
+    }
+    const incoming = document.createElement('span');
+    incoming.className = 'slot-in is-enter';
+    incoming.style.setProperty('--dir', String(dir));
+    incoming.textContent = nextText;
+    el.append(incoming);
+  }
   const readBar = topbar.querySelector('.read-bar i');
   let rafId = 0;
   let lastTime = 0;
@@ -2057,11 +2131,40 @@
     topbarTools.inert = toolsHidden;
     if (toolsHidden) jumps.forEach(j => { if (j.classList.contains('is-open')) setJump(j, false); });
     if (current) {
-      where.textContent = `${current.num} · ${current.title}`;
-      stepLabel.textContent = current.active != null ? `${current.active + 1} / ${current.n}` : '';
+      const nextWhereNum = Number(current.num);
+      const sectionChanged = lastWhereNum !== null && nextWhereNum !== lastWhereNum;
+      const whereDir = sectionChanged ? (nextWhereNum > lastWhereNum ? 1 : -1) : 1;
+      swapSlot(where, `${current.num} · ${current.title}`, whereDir);
+      if (current.active != null) {
+        const nextStep = current.active + 1;
+        const nextTotal = current.n;
+        const stepDir = sectionChanged
+          ? whereDir
+          : (lastStepNum !== null && nextStep < lastStepNum ? -1 : 1);
+        const totalDir = sectionChanged
+          ? whereDir
+          : (lastStepTotal !== null && nextTotal < lastStepTotal ? -1 : 1);
+        stepSepEl.textContent = ' / ';
+        swapSlot(stepNumEl, String(nextStep), stepDir);
+        swapSlot(stepTotalEl, String(nextTotal), totalDir);
+        lastStepNum = nextStep;
+        lastStepTotal = nextTotal;
+      } else {
+        stepSepEl.textContent = '';
+        swapSlot(stepNumEl, '', 1);
+        swapSlot(stepTotalEl, '', 1);
+        lastStepNum = null;
+        lastStepTotal = null;
+      }
+      lastWhereNum = nextWhereNum;
     } else {
-      where.textContent = '';
-      stepLabel.textContent = '';
+      swapSlot(where, '', -1);
+      stepSepEl.textContent = '';
+      swapSlot(stepNumEl, '', -1);
+      swapSlot(stepTotalEl, '', -1);
+      lastWhereNum = null;
+      lastStepNum = null;
+      lastStepTotal = null;
     }
     const activeHash = current ? `#${current.sec.id}` : '';
     document.querySelectorAll('.jump-list a').forEach(a => {
