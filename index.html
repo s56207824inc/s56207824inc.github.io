@@ -198,15 +198,6 @@
   .topbar.is-scrolled .topbar-tools {
     opacity: 1; transform: none; filter: none; pointer-events: auto;
   }
-  .topbar .step {
-    display: inline-flex; align-items: center; justify-content: flex-end;
-    color: var(--mute); white-space: nowrap; min-width: 4.5ch;
-  }
-  .topbar .step-sep { white-space: pre; }
-  .topbar .slot {
-    display: inline-grid; align-items: center; justify-items: center;
-    overflow: hidden; padding-block: 2px; margin-block: -2px;
-  }
   .topbar .slot-in, .topbar .slot-out {
     grid-area: 1 / 1; white-space: nowrap; will-change: transform, opacity;
   }
@@ -773,8 +764,6 @@
     .nav { display: none; }
     .topbar-tools { opacity: 1; transform: none; filter: none; pointer-events: auto; }
     .topbar .jump { position: static; }
-    .topbar:not(.is-scrolled) .step { opacity: 0; transform: translateY(6px); filter: blur(4px); pointer-events: none; transition: opacity .34s var(--ease), transform .44s var(--ease), filter .34s var(--ease); }
-    .topbar.is-scrolled .step { opacity: 1; transform: none; filter: none; transition: opacity .34s var(--ease), transform .44s var(--ease), filter .34s var(--ease); }
     .topbar-cta {
       position: static; margin-left: 12px; max-width: 140px; overflow: hidden;
       transition: opacity .32s var(--ease), transform .42s var(--ease), filter .32s var(--ease), max-width .42s var(--ease), padding-inline .42s var(--ease), margin-left .42s var(--ease), background-color .2s;
@@ -816,7 +805,6 @@
     .arrow svg { width: 24px; height: 24px; padding: 5px; }
     .break { width: 64px; }
     .topbar-row { gap: 8px; }
-    .topbar .step { display: none; }
     .topbar .where { font-size: 11px; }
     .lightbox { padding: 16px; }
     .lb-bar { gap: 12px; padding-bottom: 12px; }
@@ -868,7 +856,6 @@
     </div>
     <div class="topbar-right">
       <div class="topbar-tools">
-        <span class="step mono"></span>
         <div class="jump">
           <button type="button" class="jump-toggle" aria-expanded="false">Features <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg></button>
           <div class="jump-list">
@@ -2000,24 +1987,14 @@
   const wideNav = matchMedia('(min-width: 1141px)');
   const ambient = document.querySelector('.ambient');
   const where = topbar.querySelector('.where');
-  const stepLabel = topbar.querySelector('.step');
-  const stepNumEl = document.createElement('span');
-  stepNumEl.className = 'slot';
-  const stepSepEl = document.createElement('span');
-  stepSepEl.className = 'step-sep';
-  const stepTotalEl = document.createElement('span');
-  stepTotalEl.className = 'slot';
-  stepLabel.append(stepNumEl, stepSepEl, stepTotalEl);
   let lastWhereNum = null;
-  let lastStepNum = null;
-  let lastStepTotal = null;
   function swapSlot(el, nextText, dir = 1) {
     const prevText = el.dataset.val ?? '';
     if (prevText === nextText) return;
     el.dataset.val = nextText;
     el.querySelectorAll('.slot-out').forEach(node => node.remove());
     const current = el.querySelector('.slot-in');
-    if (!nextText || !prevText || reduce.matches) {
+    if (reduce.matches) {
       el.innerHTML = '';
       if (nextText) {
         const span = document.createElement('span');
@@ -2032,11 +2009,13 @@
       current.style.setProperty('--dir', String(dir));
       current.addEventListener('animationend', () => current.remove(), { once: true });
     }
-    const incoming = document.createElement('span');
-    incoming.className = 'slot-in is-enter';
-    incoming.style.setProperty('--dir', String(dir));
-    incoming.textContent = nextText;
-    el.append(incoming);
+    if (nextText) {
+      const incoming = document.createElement('span');
+      incoming.className = 'slot-in is-enter';
+      incoming.style.setProperty('--dir', String(dir));
+      incoming.textContent = nextText;
+      el.append(incoming);
+    }
   }
   const readBar = topbar.querySelector('.read-bar i');
   let rafId = 0;
@@ -2135,36 +2114,10 @@
       const sectionChanged = lastWhereNum !== null && nextWhereNum !== lastWhereNum;
       const whereDir = sectionChanged ? (nextWhereNum > lastWhereNum ? 1 : -1) : 1;
       swapSlot(where, `${current.num} · ${current.title}`, whereDir);
-      if (current.active != null) {
-        const nextStep = current.active + 1;
-        const nextTotal = current.n;
-        const stepDir = sectionChanged
-          ? whereDir
-          : (lastStepNum !== null && nextStep < lastStepNum ? -1 : 1);
-        const totalDir = sectionChanged
-          ? whereDir
-          : (lastStepTotal !== null && nextTotal < lastStepTotal ? -1 : 1);
-        stepSepEl.textContent = ' / ';
-        swapSlot(stepNumEl, String(nextStep), stepDir);
-        swapSlot(stepTotalEl, String(nextTotal), totalDir);
-        lastStepNum = nextStep;
-        lastStepTotal = nextTotal;
-      } else {
-        stepSepEl.textContent = '';
-        swapSlot(stepNumEl, '', 1);
-        swapSlot(stepTotalEl, '', 1);
-        lastStepNum = null;
-        lastStepTotal = null;
-      }
       lastWhereNum = nextWhereNum;
     } else {
       swapSlot(where, '', -1);
-      stepSepEl.textContent = '';
-      swapSlot(stepNumEl, '', -1);
-      swapSlot(stepTotalEl, '', -1);
       lastWhereNum = null;
-      lastStepNum = null;
-      lastStepTotal = null;
     }
     const activeHash = current ? `#${current.sec.id}` : '';
     document.querySelectorAll('.jump-list a').forEach(a => {
